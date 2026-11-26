@@ -46,7 +46,7 @@ STAGES = (
           optional=(ERA5_FLUXES,)),
     Stage("quality", ("quality",), required=HOAPS_VAPOUR + HOAPS_FLUXES[:1]),
     Stage("radiosondes", ("radiosondes", "series", "grid"), after=("vapour",), any_of="igra/"),
-    Stage("retrieval", ("retrieval", "grid"), after=("vapour",), any_of="arco/", at_least=12),
+    Stage("retrieval", ("retrieval", "grid"), after=("vapour",), any_of="arco/", at_least=18),
     Stage("requirements", ("requirements",), after=("vapour", "fluxes")),
     Stage("service", ("service",), after=("vapour",), optional=("nao_monthly.txt",)),
     Stage("sections", ("sections", "grid"), after=("vapour",)),
