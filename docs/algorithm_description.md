@@ -61,8 +61,9 @@ neighbouring pixels appear on both sides.
 **Models.** Training mean (reference), linear regression, ridge regression with
 log(295 K - T) terms, gradient boosting, neural network with two layers of 64
 units. The model with the smallest validation error is reported for the test
-year. An 80 % interval comes from quantile boosting; its test coverage is
-reported. Rain: detection by logistic regression and boosting (threshold with the
+year. An 80 % interval comes from quantile boosting and is widened by the margin
+that gives 80 % coverage in 2009 (conformalised quantile regression); coverage
+in 2015 is reported before and after. Rain: detection by logistic regression and boosting (threshold with the
 largest critical success index in 2009), rate by boosting on the logarithm for
 raining cells.
 

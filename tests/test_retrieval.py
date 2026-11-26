@@ -83,3 +83,12 @@ def test_a_day_without_pairs_keeps_the_column_names(tmp_path):
                            coords={"hour": [6]})
     tables = retrieval.match_day(xr.Dataset(data), reference, np.ones((180, 360), bool))
     assert len(tables["state"]) == 0 and "water_vapour" in tables["state"].columns
+
+
+def test_calibration_widens_a_narrow_interval_to_the_nominal_share():
+    rng = np.random.default_rng(1)
+    truth = rng.standard_normal(20000)
+    low, high = np.full(truth.size, -0.5), np.full(truth.size, 0.5)
+    margin = retrieval.calibration_margin(truth, low, high, 0.8)
+    inside = np.mean((truth >= low - margin) & (truth <= high + margin))
+    assert margin > 0 and abs(inside - 0.8) < 0.005

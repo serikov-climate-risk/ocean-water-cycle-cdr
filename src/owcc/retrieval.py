@@ -211,21 +211,44 @@ def regression(data: dict[str, pd.DataFrame], features: list[str]):
     return results, models, estimates
 
 
+def calibration_margin(truth: np.ndarray, low: np.ndarray, high: np.ndarray,
+                       nominal: float) -> float:
+    """Width to add on both sides so that `nominal` of the values lie inside.
+
+    Conformalised quantile regression: the score of a value is how far it lies
+    outside the interval (negative inside); the margin is the nominal quantile of
+    the scores on data not used for fitting.
+    """
+    score = np.maximum(low - truth, truth - high)
+    level = min(np.ceil((truth.size + 1) * nominal) / truth.size, 1.0)
+    return float(np.quantile(score, level))
+
+
 def interval(data: dict[str, pd.DataFrame], features: list[str],
              target: str = "water_vapour") -> dict:
-    """80 % prediction interval from quantile boosting and its coverage in the test year."""
+    """80 % interval from quantile boosting, calibrated on the validation year.
+
+    Coverage is reported for the independent test year before and after the
+    calibration.
+    """
     train = subsample(data["train"], SAMPLE)
-    bounds = []
+    bounds = {}
     for quantile in (0.1, 0.9):
         model = HistGradientBoostingRegressor(loss="quantile", quantile=quantile, max_iter=300,
                                               learning_rate=0.08, max_leaf_nodes=63,
                                               random_state=1)
         model.fit(train[features].to_numpy(), train[target].to_numpy())
-        bounds.append(model.predict(data["test"][features].to_numpy()))
+        for part in ("validation", "test"):
+            bounds[(part, quantile)] = model.predict(data[part][features].to_numpy())
+    margin = calibration_margin(data["validation"][target].to_numpy(),
+                                bounds[("validation", 0.1)], bounds[("validation", 0.9)], 0.8)
     truth = data["test"][target].to_numpy()
+    low, high = bounds[("test", 0.1)], bounds[("test", 0.9)]
     return {"target": target, "nominal": 0.8,
-            "coverage": float(np.mean((truth >= bounds[0]) & (truth <= bounds[1]))),
-            "mean_width": float(np.mean(bounds[1] - bounds[0]))}
+            "coverage_uncalibrated": float(np.mean((truth >= low) & (truth <= high))),
+            "margin": margin,
+            "coverage": float(np.mean((truth >= low - margin) & (truth <= high + margin))),
+            "mean_width": float(np.mean(high - low) + 2 * margin)}
 
 
 def rain(data: dict[str, pd.DataFrame], features: list[str]):
@@ -288,10 +311,18 @@ def main() -> int:
     for label, features in FEATURE_SETS.items():
         state = usable(data["state"], features + list(TARGETS) + ["rain"])
         wet = usable(data["rain"], features + ["rain"])
+        # test rows that have every channel: the same days for both channel sets
+        everything = FEATURE_SETS["seven_channels"]
+        common = usable({"test": data["state"]["test"]}, everything)["test"]
         print(f"== {label}", flush=True)
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore", message="Stochastic Optimizer")
             results, models, estimates = regression(state, features)
+        for target, (name, model) in models.items():
+            truth = common[target].to_numpy()
+            results.append({"target": target, "model": name, "years": "test_same_days",
+                            "subset": "all",
+                            **scores(truth, model.predict(common[features].to_numpy()))})
         metrics += [{"channels": label, **row} for row in results]
         detection, rate = rain(wet, features)
         detections += [{"channels": label, **row} for row in detection]

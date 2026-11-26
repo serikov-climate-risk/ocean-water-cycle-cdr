@@ -139,8 +139,8 @@ def report(checks: list[dict]) -> str:
              "block24_high"])
     section("Retrieval from brightness temperatures: test year against ERA5",
             "retrieval/metrics.csv",
-            ["channels", "target", "model", "n", "bias", "rmse", "correlation"],
-            lambda f: (f["years"] == "test") & (f["subset"] == "all"),
+            ["channels", "years", "target", "model", "n", "bias", "rmse", "correlation"],
+            lambda f: f["years"].isin(["test", "test_same_days"]) & (f["subset"] == "all"),
             "The two channel sets cover different days: without 91 GHz also the days on "
             "which those channels are missing.")
     section("Rain detection against ERA5", "retrieval/rain_detection.csv",
