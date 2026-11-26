@@ -12,6 +12,7 @@ overpass times of the satellite meet all longitudes.
 from __future__ import annotations
 
 import datetime as dt
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -62,17 +63,39 @@ def quarter_to_one_degree(field: np.ndarray) -> np.ndarray:
                for k, w in enumerate(weights)).astype(np.float32)
 
 
+def download_chunk(url: str, cache: Path, session: requests.Session, tries: int = 6) -> None:
+    """Fetch one chunk, continuing from the last byte after a broken connection."""
+    part = cache.with_name(cache.name + ".part")
+    for attempt in range(1, tries + 1):
+        have = part.stat().st_size if part.exists() else 0
+        headers = {"Range": f"bytes={have}-"} if have else {}
+        try:
+            with session.get(url, headers=headers, stream=True, timeout=300) as reply:
+                if reply.status_code == 416:  # the partial file does not fit
+                    part.unlink()
+                    raise OSError("range refused")
+                reply.raise_for_status()
+                if reply.status_code != 206:
+                    have = 0
+                length = reply.headers.get("Content-Length")
+                with part.open("ab" if have else "wb") as handle:
+                    for block in reply.iter_content(1 << 16):
+                        handle.write(block)
+            if length is not None and part.stat().st_size != have + int(length):
+                raise OSError("incomplete chunk")
+            part.replace(cache)
+            return
+        except (OSError, requests.RequestException):
+            if attempt == tries:
+                raise
+            time.sleep(5 * attempt)
+
+
 def fetch_chunk(url: str, folder: Path, session: requests.Session) -> np.ndarray:
     """One global field; finished chunks are kept until the day file is written."""
     cache = folder / (url.rsplit("/", 2)[-2] + "_" + url.rsplit("/", 1)[-1])
     if not cache.exists():
-        reply = session.get(url, timeout=300)
-        reply.raise_for_status()
-        if len(reply.content) != int(reply.headers.get("Content-Length", len(reply.content))):
-            raise OSError("incomplete chunk")
-        part = cache.with_name(cache.name + ".part")
-        part.write_bytes(reply.content)
-        part.replace(cache)
+        download_chunk(url, cache, session)
     try:
         values = np.frombuffer(Blosc().decode(cache.read_bytes()), dtype="<f4")
         return values.reshape(SHAPE)
@@ -82,7 +105,7 @@ def fetch_chunk(url: str, folder: Path, session: requests.Session) -> np.ndarray
 
 
 def build_day(date: dt.date, hours: list[int], target: Path, session_factory,
-              workers: int = 3) -> None:
+              workers: int = 2) -> None:
     folder = target.parent / "chunks"
     folder.mkdir(parents=True, exist_ok=True)
     wanted = [(name, hour) for name in VARIABLES for hour in hours]

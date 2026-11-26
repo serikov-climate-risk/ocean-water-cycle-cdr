@@ -28,3 +28,38 @@ def test_every_hour_of_the_day_occurs_in_the_sample():
 def test_chunk_index_counts_hours_from_1900():
     url = arco.chunk_url("tcwv", dt.date(1900, 1, 2), 3)
     assert url.endswith("total_column_water_vapour/27.0.0")
+
+
+def test_a_broken_chunk_download_is_continued(tmp_path, monkeypatch):
+    content = bytes(range(256)) * 1000
+    asked = []
+
+    class Reply:
+        def __init__(self, start, cut):
+            self.status_code = 206 if start else 200
+            self.body = content[start:]
+            self.headers = {"Content-Length": str(len(self.body))}
+            self.cut = cut
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def raise_for_status(self):
+            pass
+
+        def iter_content(self, size):
+            yield self.body[: len(self.body) // 2] if self.cut else self.body
+
+    class Session:
+        def get(self, url, headers, **options):
+            start = int(headers["Range"][6:-1]) if "Range" in headers else 0
+            asked.append(start)
+            return Reply(start, cut=len(asked) == 1)
+
+    monkeypatch.setattr(arco.time, "sleep", lambda seconds: None)
+    arco.download_chunk("u", tmp_path / "chunk", Session())
+    assert (tmp_path / "chunk").read_bytes() == content
+    assert asked == [0, len(content) // 2]
