@@ -1,0 +1,22 @@
+name: tests
+on: [push, pull_request]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y gfortran
+      - run: pip install -e ".[test,app]"
+      - run: python -m pytest -q
+      - run: python -m owcc.kernels
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t owcc .
+      - run: docker run --rm owcc python -m pytest -q
