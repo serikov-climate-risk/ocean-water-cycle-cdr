@@ -137,6 +137,20 @@ def report(checks: list[dict]) -> str:
     section("Trend intervals: model against block bootstrap", "diagnostics/trend_intervals.csv",
             ["region", "record", "per_decade", "model_low", "model_high", "block24_low",
              "block24_high"])
+    section("Retrieval from brightness temperatures: test year against ERA5",
+            "retrieval/metrics.csv",
+            ["channels", "target", "model", "n", "bias", "rmse", "correlation"],
+            lambda f: (f["years"] == "test") & (f["subset"] == "all"),
+            "The two channel sets cover different days: without 91 GHz also the days on "
+            "which those channels are missing.")
+    section("Rain detection against ERA5", "retrieval/rain_detection.csv",
+            ["channels", "model", "years", "probability_of_detection", "false_alarm_ratio",
+             "critical_success_index"])
+    section("Sensitivity of the channels to water vapour", "forward/sensitivity.csv",
+            ["atmosphere", "channel", "kelvin_per_kg_m2"])
+    section("Cloud fraction", "clouds/summary.csv",
+            ["region", "mean_percent", "trend_per_decade", "low", "high",
+             "correlation_with_water_vapour"])
     lines += ["## Limits", "",
               "- ERA5 assimilates satellite and radiosonde data; the RSS record uses the same "
               "instruments as HOAPS. No comparison here is fully independent.",

@@ -66,6 +66,10 @@ reported. Rain: detection by logistic regression and boosting (threshold with th
 largest critical success index in 2009), rate by boosting on the logarithm for
 raining cells.
 
+**Channel failure.** In the sample the 91 GHz channels of F16 are missing from
+May to August 2015. A second set of models without them is fitted on the same
+training data and covers those days.
+
 **Limits.** ERA5 is a model and has assimilated microwave radiances: the scores
 measure agreement with it. Rain and cloud water of ERA5 are weak references.
 One sensor; no transfer to SSM/I or to other satellites is shown. No correction

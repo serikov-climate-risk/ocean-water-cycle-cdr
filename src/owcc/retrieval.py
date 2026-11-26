@@ -9,6 +9,10 @@ agreement with ERA5, not truth.
 Years: 2008 for training, 2009 for the choice of the model, 2015 for the
 independent test. The retrieval runs on the days that are on disk.
 
+Two channel sets are fitted. The 91 GHz channels are missing on some days
+(May to August 2015 in the sample), so a second retrieval without them shows
+what is lost when a channel fails, and covers those days.
+
 Usage: python -m owcc.retrieval
 """
 
@@ -36,9 +40,11 @@ from owcc import grid, vapour
 from owcc.download import RAW, ROOT, done
 
 OUT = ROOT / "outputs" / "retrieval"
-CACHE = ROOT / "data" / "processed" / "matchups"
+CACHE = ROOT / "data" / "processed" / "matchups_v2"
 CHANNELS = ("19v", "19h", "22v", "37v", "37h", "91v", "91h")
-FEATURES = [f"tb{c}" for c in CHANNELS] + ["incidence"]
+LOW = ("19v", "19h", "22v", "37v", "37h")  # present on every sample day
+FEATURE_SETS = {"seven_channels": [f"tb{c}" for c in CHANNELS] + ["incidence"],
+                "without_91ghz": [f"tb{c}" for c in LOW] + ["incidence"]}
 YEARS = {"train": 2008, "validation": 2009, "test": 2015}
 TARGETS = {"water_vapour": "kg m-2", "wind_speed": "m s-1", "cloud_water": "kg m-2"}
 MIN_DAYS = {"train": 6, "validation": 3, "test": 3}
@@ -73,7 +79,8 @@ def match_day(tb: xr.Dataset, reference: xr.Dataset, ocean: np.ndarray) -> dict[
         offset = to_cells(tb[f"time_offset_{direction}"].values)
         channels = {f"tb{c}": to_cells(tb[f"fcdr_tb{c}_{direction}"].values) for c in CHANNELS}
         channels["incidence"] = to_cells(tb[f"eia_19v_{direction}"].values)
-        complete = np.logical_and.reduce([np.isfinite(v) for v in channels.values()])
+        needed = [f"tb{c}" for c in LOW] + ["incidence"]  # 91 GHz may be missing
+        complete = np.logical_and.reduce([np.isfinite(channels[n]) for n in needed])
         for index, hour in enumerate(reference["hour"].values):
             windows = {"state": np.abs(offset - hour) <= 0.5,
                        "rain": (offset > hour - 1.0) & (offset <= hour)}
@@ -94,8 +101,10 @@ def match_day(tb: xr.Dataset, reference: xr.Dataset, ocean: np.ndarray) -> dict[
                     data["cloud_water"] = step["tclw"].values[keep]
                 data["rain"] = 1000.0 * step["tp"].values[keep]
                 tables[kind].append(pd.DataFrame(data))
-    return {kind: pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
-            for kind, parts in tables.items()}
+    columns = {kind: [*(f"tb{c}" for c in CHANNELS), "incidence", "lat", "lon", "hour",
+                      *(TARGETS if kind == "state" else ()), "rain"] for kind in tables}
+    return {kind: pd.concat(parts, ignore_index=True) if parts
+            else pd.DataFrame(columns=columns[kind]) for kind, parts in tables.items()}
 
 
 def available_days() -> list[dt.date]:
@@ -131,7 +140,7 @@ def day_tables(day: dt.date, cube: xr.Dataset) -> dict[str, pd.DataFrame]:
 
 def log_features(values: np.ndarray) -> np.ndarray:
     """Add log(295 - T) of every channel, the form used by classic retrievals."""
-    channels = values[:, :len(CHANNELS)]
+    channels = values[:, :-1]  # the last column is the incidence angle
     return np.hstack([values, np.log(np.clip(295.0 - channels, 1.0, None))])
 
 
@@ -170,16 +179,16 @@ def subsample(table: pd.DataFrame, size: int, seed: int = 1) -> pd.DataFrame:
     return table.sample(size, random_state=seed) if len(table) > size else table
 
 
-def regression(data: dict[str, pd.DataFrame]):
+def regression(data: dict[str, pd.DataFrame], features: list[str]):
     results, models, estimates = [], {}, {}
     train = subsample(data["train"], SAMPLE)
     for target in TARGETS:
         fitted = {}
         for name, model in regressors().items():
-            fitted[name] = model.fit(train[FEATURES].to_numpy(), train[target].to_numpy())
+            fitted[name] = model.fit(train[features].to_numpy(), train[target].to_numpy())
             for part in ("validation", "test"):
                 table = data[part]
-                value = fitted[name].predict(table[FEATURES].to_numpy())
+                value = fitted[name].predict(table[features].to_numpy())
                 for subset, use in (("all", np.ones(len(table), bool)),
                                     ("without rain", table["rain"].to_numpy() < RAIN)):
                     results.append({"target": target, "model": name, "years": part,
@@ -197,12 +206,13 @@ def regression(data: dict[str, pd.DataFrame]):
                        & (table.subset == "all") & (table.model != "training mean")]
         best = choice.sort_values("rmse").iloc[0]["model"]
         models[target] = (best, fitted[best])
-        estimates[target] = fitted[best].predict(data["test"][FEATURES].to_numpy())
+        estimates[target] = fitted[best].predict(data["test"][features].to_numpy())
         print(f"{target}: chosen model {best}", flush=True)
     return results, models, estimates
 
 
-def interval(data: dict[str, pd.DataFrame], target: str = "water_vapour") -> dict:
+def interval(data: dict[str, pd.DataFrame], features: list[str],
+             target: str = "water_vapour") -> dict:
     """80 % prediction interval from quantile boosting and its coverage in the test year."""
     train = subsample(data["train"], SAMPLE)
     bounds = []
@@ -210,18 +220,19 @@ def interval(data: dict[str, pd.DataFrame], target: str = "water_vapour") -> dic
         model = HistGradientBoostingRegressor(loss="quantile", quantile=quantile, max_iter=300,
                                               learning_rate=0.08, max_leaf_nodes=63,
                                               random_state=1)
-        model.fit(train[FEATURES].to_numpy(), train[target].to_numpy())
-        bounds.append(model.predict(data["test"][FEATURES].to_numpy()))
+        model.fit(train[features].to_numpy(), train[target].to_numpy())
+        bounds.append(model.predict(data["test"][features].to_numpy()))
     truth = data["test"][target].to_numpy()
     return {"target": target, "nominal": 0.8,
             "coverage": float(np.mean((truth >= bounds[0]) & (truth <= bounds[1]))),
             "mean_width": float(np.mean(bounds[1] - bounds[0]))}
 
 
-def rain(data: dict[str, pd.DataFrame]):
+def rain(data: dict[str, pd.DataFrame], features: list[str]):
     def design(table: pd.DataFrame) -> np.ndarray:
-        polarisation = [table[f"tb{c}v"] - table[f"tb{c}h"] for c in ("19", "37", "91")]
-        return np.column_stack([table[FEATURES].to_numpy(), *polarisation])
+        polarisation = [table[f"tb{c}v"] - table[f"tb{c}h"] for c in ("19", "37", "91")
+                        if f"tb{c}v" in features]
+        return np.column_stack([table[features].to_numpy(), *polarisation])
 
     train = subsample(data["train"], 2 * SAMPLE)
     truth = {name: data[name]["rain"].to_numpy() >= RAIN for name in data}
@@ -252,6 +263,11 @@ def rain(data: dict[str, pd.DataFrame]):
                      "mean_estimate": float(estimate.mean())}
 
 
+def usable(parts: dict[str, pd.DataFrame], columns: list[str]) -> dict[str, pd.DataFrame]:
+    """Rows with a value in every listed column."""
+    return {name: table.dropna(subset=columns) for name, table in parts.items()}
+
+
 def main() -> int:
     cube = vapour.build_cube()
     days = available_days()
@@ -260,48 +276,65 @@ def main() -> int:
     if short:
         raise RuntimeError(f"too few days on disk: {short}, needed {MIN_DAYS}")
     tables = {name: [day_tables(d, cube) for d in value] for name, value in parts.items()}
-    data = {kind: {name: pd.concat([t[kind] for t in value], ignore_index=True).dropna()
-                   for name, value in tables.items()} for kind in ("state", "rain")}
+    data = {}
+    for kind in ("state", "rain"):
+        data[kind] = {}
+        for name, value in tables.items():
+            filled = [t[kind] for t in value if len(t[kind])]
+            data[kind][name] = pd.concat(filled, ignore_index=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    with warnings.catch_warnings():
-        warnings.filterwarnings("ignore", message="Stochastic Optimizer")
-        results, models, estimates = regression(data["state"])
-    metrics = pd.DataFrame(results)
+    metrics, detections, summary = [], [], {
+        "days": {n: len(v) for n, v in parts.items()}, "channel_sets": {}}
+    for label, features in FEATURE_SETS.items():
+        state = usable(data["state"], features + list(TARGETS) + ["rain"])
+        wet = usable(data["rain"], features + ["rain"])
+        print(f"== {label}", flush=True)
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore", message="Stochastic Optimizer")
+            results, models, estimates = regression(state, features)
+        metrics += [{"channels": label, **row} for row in results]
+        detection, rate = rain(wet, features)
+        detections += [{"channels": label, **row} for row in detection]
+        summary["channel_sets"][label] = {
+            "samples": {"state": {n: len(t) for n, t in state.items()},
+                        "rain": {n: len(t) for n, t in wet.items()}},
+            "chosen": {t: m[0] for t, m in models.items()},
+            "interval": interval(state, features), "rain_rate": rate,
+        }
+        if label == "seven_channels":
+            name, model = models["water_vapour"]
+            sample = subsample(state["validation"], 20000)
+            importance = permutation_importance(
+                model, sample[features].to_numpy(), sample["water_vapour"].to_numpy(),
+                n_repeats=3, random_state=1, scoring="neg_root_mean_squared_error")
+            pd.DataFrame({"feature": features, "rmse_increase": importance.importances_mean}
+                         ).sort_values("rmse_increase", ascending=False).to_csv(
+                OUT / "importance_water_vapour.csv", index=False, float_format="%.5g")
+            figure, axes = plt.subplots(1, 3, figsize=(12, 4))
+            for axis, (target, unit) in zip(axes, TARGETS.items()):
+                truth = state["test"][target].to_numpy()
+                top = float(np.percentile(truth, 99.5))
+                axis.hist2d(truth, estimates[target], bins=80, range=[[0, top], [0, top]],
+                            cmap="viridis", cmin=1)
+                axis.plot([0, top], [0, top], color="black", linewidth=0.8)
+                axis.set_title(f"{target.replace('_', ' ')} ({unit}), {models[target][0]}",
+                               fontsize=9)
+                axis.set_xlabel("ERA5")
+                axis.set_ylabel("retrieval")
+            figure.suptitle(f"Independent test year {YEARS['test']}, seven channels",
+                            fontsize=10)
+            figure.tight_layout()
+            figure.savefig(OUT / "test_scatter.png", dpi=130)
+            plt.close(figure)
+    metrics = pd.DataFrame(metrics)
     metrics.to_csv(OUT / "metrics.csv", index=False, float_format="%.5g")
-    detection, rate = rain(data["rain"])
-    pd.DataFrame(detection).to_csv(OUT / "rain_detection.csv", index=False, float_format="%.5g")
-    name, model = models["water_vapour"]
-    sample = subsample(data["state"]["validation"], 20000)
-    importance = permutation_importance(model, sample[FEATURES].to_numpy(),
-                                        sample["water_vapour"].to_numpy(), n_repeats=3,
-                                        random_state=1, scoring="neg_root_mean_squared_error")
-    pd.DataFrame({"feature": FEATURES, "rmse_increase": importance.importances_mean}
-                 ).sort_values("rmse_increase", ascending=False).to_csv(
-        OUT / "importance_water_vapour.csv", index=False, float_format="%.5g")
-    summary = {
-        "days": {n: len(v) for n, v in parts.items()},
-        "samples": {k: {n: len(t) for n, t in v.items()} for k, v in data.items()},
-        "chosen": {t: m[0] for t, m in models.items()},
-        "interval": interval(data["state"]), "rain_rate": rate,
-    }
+    pd.DataFrame(detections).to_csv(OUT / "rain_detection.csv", index=False,
+                                    float_format="%.5g")
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    figure, axes = plt.subplots(1, 3, figsize=(12, 4))
-    for axis, (target, unit) in zip(axes, TARGETS.items()):
-        truth = data["state"]["test"][target].to_numpy()
-        top = float(np.percentile(truth, 99.5))
-        axis.hist2d(truth, estimates[target], bins=80, range=[[0, top], [0, top]],
-                    cmap="viridis", cmin=1)
-        axis.plot([0, top], [0, top], color="black", linewidth=0.8)
-        axis.set_title(f"{target.replace('_', ' ')} ({unit}), {models[target][0]}", fontsize=9)
-        axis.set_xlabel("ERA5")
-        axis.set_ylabel("retrieval")
-    figure.suptitle(f"Independent test year {YEARS['test']}", fontsize=10)
-    figure.tight_layout()
-    figure.savefig(OUT / "test_scatter.png", dpi=130)
-    plt.close(figure)
     chosen = metrics[(metrics.years == "test") & (metrics.subset == "all")]
-    print(chosen[["target", "model", "n", "bias", "rmse", "correlation"]].to_string(index=False))
-    print(pd.DataFrame(detection).to_string(index=False))
+    print(chosen[["channels", "target", "model", "n", "bias", "rmse", "correlation"]
+                 ].to_string(index=False))
+    print(pd.DataFrame(detections).to_string(index=False))
     print(json.dumps(summary, indent=2))
     return 0
 

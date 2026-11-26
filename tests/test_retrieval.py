@@ -51,3 +51,35 @@ def test_rain_scores():
     assert result["probability_of_detection"] == 0.5
     assert result["false_alarm_ratio"] == 0.5
     assert abs(result["critical_success_index"] - 1 / 3) < 1e-12
+
+
+def test_a_failed_high_channel_does_not_remove_the_pair():
+    shape = (720, 1440)
+    data = {}
+    for direction in ("asc", "dsc"):
+        data[f"time_offset_{direction}"] = (("lat", "lon"), np.full(shape, 6.0))
+        for channel in retrieval.CHANNELS:
+            value = np.nan if channel.startswith("91") else 200.0
+            data[f"fcdr_tb{channel}_{direction}"] = (("lat", "lon"), np.full(shape, value))
+        data[f"eia_19v_{direction}"] = (("lat", "lon"), np.full(shape, 54.0))
+    zero = np.zeros((1, 180, 360))
+    reference = xr.Dataset({n: (("hour", "lat", "lon"), zero)
+                            for n in ("tcwv", "tclw", "u10", "v10", "tp")},
+                           coords={"hour": [6]})
+    ocean = np.zeros((180, 360), bool)
+    ocean[90, :4] = True
+    tables = retrieval.match_day(xr.Dataset(data), reference, ocean)
+    assert len(tables["state"]) == 8  # both orbit directions
+    assert tables["state"]["tb91v"].isna().all()
+
+
+def test_a_day_without_pairs_keeps_the_column_names(tmp_path):
+    shape = (720, 1440)
+    names = [f"{kind}_{d}" for d in ("asc", "dsc") for kind in ("time_offset", "eia_19v")]
+    names += [f"fcdr_tb{c}_{d}" for c in retrieval.CHANNELS for d in ("asc", "dsc")]
+    data = {n: (("lat", "lon"), np.full(shape, np.nan)) for n in names}
+    reference = xr.Dataset({n: (("hour", "lat", "lon"), np.zeros((1, 180, 360)))
+                            for n in ("tcwv", "tclw", "u10", "v10", "tp")},
+                           coords={"hour": [6]})
+    tables = retrieval.match_day(xr.Dataset(data), reference, np.ones((180, 360), bool))
+    assert len(tables["state"]) == 0 and "water_vapour" in tables["state"].columns

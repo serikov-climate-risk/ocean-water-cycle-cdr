@@ -56,7 +56,7 @@ STAGES = (
     Stage("diagnostics", ("diagnostics", "series", "grid"), after=("vapour",)),
     Stage("release", ("release",), after=("vapour", "satellites", "fluxes", "quality",
                                           "requirements", "diagnostics"),
-          follows=("radiosondes",)),
+          follows=("radiosondes", "retrieval", "forward", "clouds")),
     Stage("users", ("users", "app"), after=("requirements", "service", "satellites", "fluxes"),
           follows=("radiosondes",)),
 )
