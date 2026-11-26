@@ -835,6 +835,131 @@
     "sha256": "ccc80bc2301f9782a8035d0dacfe473c970b9d849157d6c4f3bc0be9367646bc",
     "source": "satellite-cloud-properties"
   },
+  "clara_a3_cloud_fraction_1998_2007.zip": {
+    "bytes": 638343390,
+    "request": {
+      "climate_data_record_type": "thematic_climate_data_record",
+      "day": [
+        "01"
+      ],
+      "month": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "origin": "eumetsat",
+      "product_family": "clara_a3",
+      "time_aggregation": "monthly_mean",
+      "variable": [
+        "cloud_fraction"
+      ],
+      "year": [
+        "1998",
+        "1999",
+        "2000",
+        "2001",
+        "2002",
+        "2003",
+        "2004",
+        "2005",
+        "2006",
+        "2007"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T07:05:20+00:00",
+    "sha256": "0943474a5943edc8355cffcd41b1e962b57f52e4b96168e859d4c6d03100098b",
+    "source": "satellite-cloud-properties"
+  },
+  "clara_a3_cloud_fraction_2008_2017.zip": {
+    "bytes": 591381932,
+    "request": {
+      "climate_data_record_type": "thematic_climate_data_record",
+      "day": [
+        "01"
+      ],
+      "month": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "origin": "eumetsat",
+      "product_family": "clara_a3",
+      "time_aggregation": "monthly_mean",
+      "variable": [
+        "cloud_fraction"
+      ],
+      "year": [
+        "2008",
+        "2009",
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T07:35:42+00:00",
+    "sha256": "43950800980527d7e2ac82feff70c601140db74bd9b6ce52e93990b97c540a2e",
+    "source": "satellite-cloud-properties"
+  },
+  "clara_a3_cloud_fraction_2018_2020.zip": {
+    "bytes": 177899432,
+    "request": {
+      "climate_data_record_type": "thematic_climate_data_record",
+      "day": [
+        "01"
+      ],
+      "month": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "origin": "eumetsat",
+      "product_family": "clara_a3",
+      "time_aggregation": "monthly_mean",
+      "variable": [
+        "cloud_fraction"
+      ],
+      "year": [
+        "2018",
+        "2019",
+        "2020"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T07:54:39+00:00",
+    "sha256": "a7e9e50c272104779f901838632d706570aa5d3e8c0d6d835a211c18aa4c2732",
+    "source": "satellite-cloud-properties"
+  },
   "cmsaf/ORD73117.tar": {
     "bytes": 279951360,
     "request": null,

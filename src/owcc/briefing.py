@@ -144,6 +144,23 @@ def gcos_rows() -> list[list[str]]:
     return rows
 
 
+def cloud_rows() -> list[list[str]] | None:
+    clouds = table("clouds/summary.csv")
+    if clouds is None:
+        return None
+    rows = [["Region", "Bedeckung (%)", "Trend (Prozentpunkte je Jahrzehnt)",
+             "Korrelation mit Wasserdampf"]]
+    for row in clouds.itertuples():
+        rows.append([NAMES[row.region], number(row.mean_percent, 0),
+                     f"{number(row.trend_per_decade)} ({number(row.low)} bis {number(row.high)})",
+                     number(row.correlation_with_water_vapour)])
+    return rows
+
+
+CLOUD_LIMIT = ("CLARA-A3 allein: ohne unabhängige Referenz ist offen, wie viel vom Trend "
+               "auf die Instrumente und Umlaufbahnen zurückgeht.")
+
+
 def sensitivity_sentence() -> str | None:
     slopes = table("forward/sensitivity.csv")
     if slopes is None:
@@ -192,6 +209,10 @@ def summary_text(decision: str) -> str:
     if rows:
         lines += ["## Retrieval aus Mikrowellenmessungen (Testjahr 2015, gleiche Tage)", ""]
         lines += markdown_table(rows) + [rain_sentence(), ""]
+    clouds = cloud_rows()
+    if clouds:
+        lines += ["## Wolkenbedeckung aus CLARA-A3, 1988-2020", ""]
+        lines += markdown_table(clouds) + [CLOUD_LIMIT, ""]
     lines += ["## Qualitätskontrolle: Anteil gefundener eingebauter Fehler", ""]
     lines += markdown_table(quality_rows())
     lines += ["## Anforderungen", ""] + markdown_table(gcos_rows())
@@ -267,6 +288,8 @@ def slides(decision: str) -> None:
     if sensitivity_sentence():
         slide("Strahlungstransport: Empfindlichkeit der Kanäle", [sensitivity_sentence()],
               picture="forward/sensitivity.png")
+    if cloud_rows():
+        slide("Wolkenbedeckung aus CLARA-A3, 1988-2020", [CLOUD_LIMIT], rows=cloud_rows())
     slide("Qualitätskontrolle: zwei Verfahren werden gebraucht", [
         "Der Nachbarschaftsvergleich findet Einzelfehler, übersieht aber große Blockfehler.",
         "Die Klimatologie ist bei großen Blockfehlern deutlich besser."], rows=quality_rows())

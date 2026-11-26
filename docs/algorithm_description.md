@@ -92,7 +92,16 @@ makes the absolute difference a lower-biased reference; anomalies and drifts are
 the main measures. Triple collocation assumes independent errors, which ERA5 and
 the radiosondes do not fulfil.
 
-## 8. Requirements and release (`requirements`, `release`)
+## 8. Clouds (`clouds`)
+
+CLARA-A3 monthly cloud fraction (0.25 degree) averaged to 1 degree cells with at
+least half of the pixels, ocean cells of the vapour record. Trends and steps of
+the detrended area means as above; correlation of monthly anomalies with water
+vapour and precipitation; the uncertainty stated by the product is reported. No
+independent cloud reference is used, so instrument and orbit effects in the
+trend are not separated.
+
+## 9. Requirements and release (`requirements`, `release`)
 
 GCOS-245 values are stored with their page numbers. Uncertainty is judged by
 twice the cell root mean square difference from a reference (30-60 degrees),

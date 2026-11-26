@@ -10,8 +10,8 @@ can it be extended, checked and released automatically?
 This is an independent research study. It is not a product of CM SAF, EUMETSAT,
 DWD or any other data provider.
 
-Status: work in progress. The retrieval from brightness temperatures, the cloud
-record and the user documentation are being completed.
+Status: version 0.1.0. All stages run; the comparison of precipitation,
+evaporation and heat flux with ERA5 joins when its input file is on disk.
 
 ## What the chain does
 

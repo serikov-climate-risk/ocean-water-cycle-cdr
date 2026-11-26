@@ -13,6 +13,10 @@ or DWD. Read the validation report of the same version before using a result.
 | `vapour/monthly_anomalies.csv` | area mean anomalies of the three records | kg m-2 |
 | `vapour/trends.csv`, `differences.csv`, `breaks.csv` | trends, drifts, steps | per decade |
 | `requirements/matrix.csv` | GCOS ratings with evidence | |
+| `radiosondes/summary.csv`, `stations.csv` | comparison with island radiosondes | kg m-2 |
+| `retrieval/metrics.csv`, `rain_detection.csv` | retrieval scores against ERA5 | |
+| `clouds/summary.csv`, `monthly_anomalies.csv` | cloud fraction over the ocean | % |
+| `briefing/` | German summary and slides | |
 | `users/traceability.csv` | user requirements and their state | |
 | `release/validation_report.md`, `checklist.csv` | checks and release decision | |
 
