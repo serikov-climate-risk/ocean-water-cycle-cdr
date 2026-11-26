@@ -1,0 +1,21 @@
+id,product,gcos_name,quantity,unit,goal,breakthrough,threshold,pdf_page
+IWV-RES,vapour,Integrated Water Vapour,horizontal_resolution,km,25,250,1000,73
+IWV-TIME,vapour,Integrated Water Vapour,temporal_resolution,h,0.2,1,24,73
+IWV-LAG,vapour,Integrated Water Vapour,timeliness,h,24,120,720,73
+IWV-UNC,vapour,Integrated Water Vapour,uncertainty_2sigma,kg m-2,0.1,0.5,1,73
+IWV-STAB,vapour,Integrated Water Vapour,stability_per_decade,kg m-2,0.1,0.2,0.5,73
+PRE-RES,precipitation,Accumulated precipitation,horizontal_resolution,km,50,125,250,28
+PRE-TIME,precipitation,Accumulated precipitation,temporal_resolution,h,24,720,8760,28
+PRE-LAG,precipitation,Accumulated precipitation,timeliness,h,24,168,720,28
+PRE-UNC,precipitation,Accumulated precipitation,uncertainty_2sigma,mm,1,2,5,28
+PRE-STAB,precipitation,Accumulated precipitation,stability_per_decade,mm,0.02,0.05,0.1,28
+SWS-RES,wind,Wind Speed (near surface),horizontal_resolution,km,10,100,500,23
+SWS-TIME,wind,Wind Speed (near surface),temporal_resolution,h,1,1,3,23
+SWS-LAG,wind,Wind Speed (near surface),timeliness,h,6,24,720,23
+SWS-UNC,wind,Wind Speed (near surface),uncertainty_2sigma,m s-1,0.1,0.5,1,23
+SWS-STAB,wind,Wind Speed (near surface),stability_per_decade,m s-1,0.1,0.25,0.5,23
+LHF-RES,latent_heat,Latent Heat Flux,horizontal_resolution,km,10,25,100,132
+LHF-TIME,latent_heat,Latent Heat Flux,temporal_resolution,h,1,3,24,132
+LHF-LAG,latent_heat,Latent Heat Flux,timeliness,h,168,720,8760,132
+LHF-UNC,latent_heat,Latent Heat Flux,uncertainty_2sigma,W m-2,10,15,20,132
+LHF-STAB,latent_heat,Latent Heat Flux,stability_per_decade,W m-2,1,2,3,132

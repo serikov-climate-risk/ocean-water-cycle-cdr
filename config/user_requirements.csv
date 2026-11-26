@@ -1,0 +1,16 @@
+id,profile,need,check,limit,priority
+U1-1,climate monitoring centre,monthly normals for 1991-2020,normals,12,must
+U1-2,climate monitoring centre,drift of global water vapour small enough for trend use,gcos_stability,threshold,must
+U1-3,climate monitoring centre,known steps of the record listed with their size,break_list,1,must
+U1-4,climate monitoring centre,new month available within 30 days,timeliness,30,should
+U2-1,national climate service,anomaly and rank of the latest month per region,indicators,4,must
+U2-2,national climate service,ready text and map for a monthly bulletin,bulletin,1,must
+U2-3,national climate service,values retrievable by a program,api,1,should
+U2-4,national climate service,bulletin within 15 days after the month,timeliness,15,should
+U3-1,model evaluation scientist,gridded files with units and standard names,cf_metadata,1,must
+U3-2,model evaluation scientist,uncertainty estimate per grid cell and month,cell_uncertainty,1,must
+U3-3,model evaluation scientist,comparison with independent observations,radiosondes,10,must
+U3-4,model evaluation scientist,grid spacing of 1 degree or finer,resolution,1.0,must
+U4-1,water cycle researcher,precipitation and evaporation on one grid,water_budget,2,must
+U4-2,water cycle researcher,sub-daily precipitation,temporal,6,could
+U4-3,water cycle researcher,documented method and limits,documents,2,must
