@@ -48,6 +48,8 @@ STAGES = (
     Stage("radiosondes", ("radiosondes", "series", "grid"), after=("vapour",), any_of="igra/"),
     Stage("forward", ("forward",)),
     Stage("retrieval", ("retrieval", "grid"), after=("vapour",), any_of="arco/", at_least=18),
+    Stage("clouds", ("clouds", "series", "grid"), after=("vapour", "fluxes"), any_of="clara",
+          at_least=4),
     Stage("requirements", ("requirements",), after=("vapour", "fluxes")),
     Stage("service", ("service",), after=("vapour",), optional=("nao_monthly.txt",)),
     Stage("sections", ("sections", "grid"), after=("vapour",)),

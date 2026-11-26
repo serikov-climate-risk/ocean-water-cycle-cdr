@@ -22,6 +22,7 @@ record and the user documentation are being completed.
 | Satellite changes | `owcc.satellites` | steps in the record against the satellites in use |
 | Fluxes | `owcc.fluxes` | precipitation, evaporation, latent heat flux, wind |
 | Quality control | `owcc.quality` | four detectors, tested with inserted errors |
+| Clouds | `owcc.clouds` | CLARA-A3 cloud fraction: trends, steps, link to vapour and rain |
 | Radiosondes | `owcc.radiosondes` | island stations, triple collocation |
 | Radiative transfer | `owcc.forward` | sensitivity of the imager channels to water vapour (PyRTlib) |
 | Retrieval | `owcc.retrieval` | vapour, wind, cloud water and rain from brightness temperatures |
