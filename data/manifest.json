@@ -1082,12 +1082,89 @@
     "sha256": "2cb4e962deaccaa0e2487833fb3ffae37d4f2a501c18676e2a952b86e2495baf",
     "source": "satellite-total-column-water-vapour-ocean"
   },
+  "igra/AQM00091765-drvd.txt.zip": {
+    "bytes": 140678143,
+    "request": null,
+    "retrieved_utc": "2026-11-26T06:20:04+00:00",
+    "sha256": "496621b0af90b7db0eb2cc32964f43b2b342aed8da7ded97118a657c4bf2d6fd",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/AQM00091765-drvd.txt.zip"
+  },
+  "igra/ASM00094299-drvd.txt.zip": {
+    "bytes": 42740085,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:32:38+00:00",
+    "sha256": "2f310bd2a9894a9d46f9d0fa693746caa29c9a84634cc810f7edc43c62a62242",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/ASM00094299-drvd.txt.zip"
+  },
+  "igra/ASM00094995-drvd.txt.zip": {
+    "bytes": 36502040,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:30:47+00:00",
+    "sha256": "b4c1b587acbdcba3d4e7671fff93fac136cb2e02a0c8f1523e3375fdd29a1b94",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/ASM00094995-drvd.txt.zip"
+  },
+  "igra/ASM00094998-drvd.txt.zip": {
+    "bytes": 69053668,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:51:39+00:00",
+    "sha256": "6cb9e982bd49c5b4e70eddb69818def7e7171839b6d18d0c8fa033456685e02f",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/ASM00094998-drvd.txt.zip"
+  },
+  "igra/BDM00078016-drvd.txt.zip": {
+    "bytes": 83429676,
+    "request": null,
+    "retrieved_utc": "2026-11-26T06:03:26+00:00",
+    "sha256": "4fc791c21d8dad4338ab8d5cab7996783b97e51926b159dcf36977ff8ed12665",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/BDM00078016-drvd.txt.zip"
+  },
+  "igra/CKM00096996-drvd.txt.zip": {
+    "bytes": 46195253,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:38:31+00:00",
+    "sha256": "3347271987e96a263c16c028f83d6b40d442be3fe1b73b8007f987eae1bfb2e2",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/CKM00096996-drvd.txt.zip"
+  },
   "igra/CWM00091843-drvd.txt.zip": {
     "bytes": 13492473,
     "request": null,
     "retrieved_utc": "2026-11-26T05:03:41+00:00",
     "sha256": "2b4d3cd2145d86fd3671ab5cdcaf5374663f05a57fa9c46458adb3101059349f",
     "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/CWM00091843-drvd.txt.zip"
+  },
+  "igra/FMM00091334-drvd.txt.zip": {
+    "bytes": 163503778,
+    "request": null,
+    "retrieved_utc": "2026-11-26T06:47:45+00:00",
+    "sha256": "b784874b43bd01608099746187717bec3245c254f3b00f8285e92245c0e09e89",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/FMM00091334-drvd.txt.zip"
+  },
+  "igra/FMM00091348-drvd.txt.zip": {
+    "bytes": 154367486,
+    "request": null,
+    "retrieved_utc": "2026-11-26T06:43:36+00:00",
+    "sha256": "15d2e805f056aee42ae771271992d41a799da772653ebb6658966e85d984c429",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/FMM00091348-drvd.txt.zip"
+  },
+  "igra/FMM00091413-drvd.txt.zip": {
+    "bytes": 154352058,
+    "request": null,
+    "retrieved_utc": "2026-11-26T06:29:37+00:00",
+    "sha256": "291b0f05e45ba0d34403145ea84dae137382e9099ca0d6b80e52ee5152c347e8",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/FMM00091413-drvd.txt.zip"
+  },
+  "igra/FPM00091925-drvd.txt.zip": {
+    "bytes": 36624812,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:31:07+00:00",
+    "sha256": "5198b00c89038915d032f81f03901e5b9dc08177a86bda21cb2bb805f0d92cc6",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/FPM00091925-drvd.txt.zip"
+  },
+  "igra/FPM00091938-drvd.txt.zip": {
+    "bytes": 59642803,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:48:05+00:00",
+    "sha256": "c30d6eb96a23dade6a9becea0ee9c1bb00422fb6dcba5c2dd4c092ee79064611",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/FPM00091938-drvd.txt.zip"
   },
   "igra/FPM00091948-drvd.txt.zip": {
     "bytes": 24606844,
@@ -1103,12 +1180,68 @@
     "sha256": "4b1da7690bfbdce162a5fce2ca72873bbb5cbc5dc7b6367a342433d0b02976a5",
     "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/FPM00091958-drvd.txt.zip"
   },
+  "igra/GQM00091212-drvd.txt.zip": {
+    "bytes": 170515819,
+    "request": null,
+    "retrieved_utc": "2026-11-26T06:49:28+00:00",
+    "sha256": "d03451041487a5ef5623a824ba604c3cf8475f45bbe83859f45c2e862e5ed776",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/GQM00091212-drvd.txt.zip"
+  },
+  "igra/JAM00047945-drvd.txt.zip": {
+    "bytes": 78869617,
+    "request": null,
+    "retrieved_utc": "2026-11-26T06:01:03+00:00",
+    "sha256": "a7556d8bfc9e5bc8e3359e3fb377333ad47a624ceea1cc141dc6d4f8c56ee66f",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/JAM00047945-drvd.txt.zip"
+  },
+  "igra/JAM00047971-drvd.txt.zip": {
+    "bytes": 67957502,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:49:47+00:00",
+    "sha256": "f5046e03a5da0f27329f0008a0161552654758676f57d788b749e89494047f5e",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/JAM00047971-drvd.txt.zip"
+  },
+  "igra/JAM00047991-drvd.txt.zip": {
+    "bytes": 73666715,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:58:20+00:00",
+    "sha256": "0cc96cde6fd9677d8b89f1afa78f67cd07cfa13dd84331fba789de0fcf374fbd",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/JAM00047991-drvd.txt.zip"
+  },
+  "igra/JNM00001001-drvd.txt.zip": {
+    "bytes": 87602301,
+    "request": null,
+    "retrieved_utc": "2026-11-26T06:06:02+00:00",
+    "sha256": "723c34c1e3bf2d1602cf1c9beec6da850514be0539708b40ddee67fda813e89f",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/JNM00001001-drvd.txt.zip"
+  },
+  "igra/NFM00094996-drvd.txt.zip": {
+    "bytes": 32949528,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:30:55+00:00",
+    "sha256": "397665d88f1b6f1c33aaab23c98063afc93575944fb532dd8144c90188dbbd3a",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/NFM00094996-drvd.txt.zip"
+  },
   "igra/NZM00093997-drvd.txt.zip": {
     "bytes": 25436876,
     "request": null,
     "retrieved_utc": "2026-11-26T05:22:38+00:00",
     "sha256": "d5917f54f9906b92a2574faa9d91d46376079fde55535611f952c57d4dffe7af",
     "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/NZM00093997-drvd.txt.zip"
+  },
+  "igra/POM00008522-drvd.txt.zip": {
+    "bytes": 48074547,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:40:42+00:00",
+    "sha256": "0f62e56b383b71c09fbe8dc1d5df86e3a9b9478fdd5c8ca073363a7cc4a2b418",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/POM00008522-drvd.txt.zip"
+  },
+  "igra/PSM00091408-drvd.txt.zip": {
+    "bytes": 171987301,
+    "request": null,
+    "retrieved_utc": "2026-11-26T06:50:41+00:00",
+    "sha256": "d02fac4bf9996a5182da5091b5276ba16bc9e3910e8083f8fb45213c6cafdec2",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/PSM00091408-drvd.txt.zip"
   },
   "igra/REM00061980-drvd.txt.zip": {
     "bytes": 14364261,
@@ -1117,12 +1250,47 @@
     "sha256": "72dbb01a32b12f90fcc3d0e963025ab9cf4355bb770039168a1086fd582a9018",
     "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/REM00061980-drvd.txt.zip"
   },
+  "igra/RMM00091376-drvd.txt.zip": {
+    "bytes": 149797298,
+    "request": null,
+    "retrieved_utc": "2026-11-26T06:24:07+00:00",
+    "sha256": "5bf81572baff05791040cff281fa9811ac2c2fe933e6bd891705301f67f7f797",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/RMM00091376-drvd.txt.zip"
+  },
+  "igra/SFM00068994-drvd.txt.zip": {
+    "bytes": 46545059,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:38:53+00:00",
+    "sha256": "1720feafc440125633e0bf87cd7b4b79164a2f4abec6b6bb4642519642510b3e",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/SFM00068994-drvd.txt.zip"
+  },
+  "igra/SHM00068906-drvd.txt.zip": {
+    "bytes": 50834878,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:46:11+00:00",
+    "sha256": "47f022fd13de629b28c17503977b97bb4fc30e7c618ae1484198568c71118ccd",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/SHM00068906-drvd.txt.zip"
+  },
   "igra/TVM00091643-drvd.txt.zip": {
     "bytes": 27267892,
     "request": null,
     "retrieved_utc": "2026-11-26T05:23:57+00:00",
     "sha256": "a594a86cae3c1c999668b960b399d855497e045f0c8fe713a9ebc416d73c8468",
     "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/TVM00091643-drvd.txt.zip"
+  },
+  "igra/USM00070308-drvd.txt.zip": {
+    "bytes": 149857343,
+    "request": null,
+    "retrieved_utc": "2026-11-26T06:26:28+00:00",
+    "sha256": "38c4294a83da5916c6a75245b2d542a31f961509174c6f85ba3481ecfb518723",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/USM00070308-drvd.txt.zip"
+  },
+  "igra/USM00070414-drvd.txt.zip": {
+    "bytes": 43847862,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:37:51+00:00",
+    "sha256": "8a2f15d4faa1d711abf48adb4f7e3e1709e630562e38a3722f922edaa8f1f99f",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/USM00070414-drvd.txt.zip"
   },
   "igra2-station-list.txt": {
     "bytes": 260950,
