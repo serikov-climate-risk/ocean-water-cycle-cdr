@@ -213,19 +213,19 @@ def tb_items(day: str) -> list[Item]:
 
 
 def http_items(session: requests.Session) -> list[Item]:
-    """Open downloads, the retrieval sample of the first day of each month first."""
+    """Open downloads: the retrieval sample (first sample day of each month, which
+    gives twelve days a year), then the radiosonde files from the smallest up."""
     items = [Item(name, url=url) for group in ("gpcp", "igra_list")
              for name, url in URL_FILES[group]]
     items += [Item(name, url=url) for name, url in DOCUMENTS]
-    first, second = SAMPLE_DAYS
-    items += tb_items(first) + arco_items(first)
+    items += tb_items(SAMPLE_DAYS[0]) + arco_items(SAMPLE_DAYS[0])
     if OCEAN_REFERENCE.exists() and done("igra2-station-list.txt"):
         try:
             items += [Item(f"igra/{s['id']}-drvd.txt.zip", url=s["url"])
-                      for s in select_stations(session)]
+                      for s in sorted(select_stations(session), key=lambda s: s["bytes"])]
         except (requests.RequestException, OSError) as error:
             print(f"station selection postponed: {error}", flush=True)
-    return items + tb_items(second) + arco_items(second)
+    return items
 
 
 def download(url: str, target: Path, session: requests.Session) -> None:
