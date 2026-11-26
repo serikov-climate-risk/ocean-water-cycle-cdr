@@ -18,6 +18,8 @@ dependencies = [
     "matplotlib",
     "scikit-learn",
     "cdsapi",
+    "numcodecs",
+    "requests",
     "pyrtlib",
 ]
 
