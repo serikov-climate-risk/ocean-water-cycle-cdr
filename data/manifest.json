@@ -1,0 +1,769 @@
+{
+  "clara_a3_cloud_fraction_1988_1997.zip": {
+    "bytes": 661811389,
+    "request": {
+      "climate_data_record_type": "thematic_climate_data_record",
+      "day": [
+        "01"
+      ],
+      "month": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "origin": "eumetsat",
+      "product_family": "clara_a3",
+      "time_aggregation": "monthly_mean",
+      "variable": [
+        "cloud_fraction"
+      ],
+      "year": [
+        "1988",
+        "1989",
+        "1990",
+        "1991",
+        "1992",
+        "1993",
+        "1994",
+        "1995",
+        "1996",
+        "1997"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T00:51:30+00:00",
+    "sha256": "ccc80bc2301f9782a8035d0dacfe473c970b9d849157d6c4f3bc0be9367646bc",
+    "source": "satellite-cloud-properties"
+  },
+  "cmsaf/ORD73117.tar": {
+    "bytes": 279951360,
+    "request": null,
+    "retrieved_utc": "2026-11-25T18:26:37+00:00",
+    "sha256": "0e5246f1e776e6e8e3da03471684bc4a4ffadf89aa684fd0d1c614cd9b6995bd",
+    "source": "CM SAF order ORD73117, HOAPS 4.0 PRE"
+  },
+  "cmsaf/ORD73118.tar": {
+    "bytes": 304619520,
+    "request": null,
+    "retrieved_utc": "2026-11-25T18:26:40+00:00",
+    "sha256": "d71d8c2f593a5545fe04ca9f57d36d138c4434b09c33d8722f2e7c07688b4360",
+    "source": "CM SAF order ORD73118, HOAPS 4.0 EVA"
+  },
+  "cmsaf/ORD73119.tar": {
+    "bytes": 321873920,
+    "request": null,
+    "retrieved_utc": "2026-11-25T18:26:43+00:00",
+    "sha256": "035058a21a0d484ca3c664aadb1c6954ac86a20e812392064e41245affa6172f",
+    "source": "CM SAF order ORD73119, HOAPS 4.0 LHF"
+  },
+  "cmsaf/ORD73120.tar": {
+    "bytes": 256081920,
+    "request": null,
+    "retrieved_utc": "2026-11-25T18:26:47+00:00",
+    "sha256": "4138043fe8e3a77e96da1a44ecf926459ffaa7c9e8f84bf99f9eff6acf557131",
+    "source": "CM SAF order ORD73120, HOAPS 4.0 SWS"
+  },
+  "docs/csu_fcdr_ssmi_algorithm_description.pdf": {
+    "bytes": 896376,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:18:42+00:00",
+    "sha256": "4957b3fda494252f8c926b590998c1af32316ae06211a801b4d90a81ec07fa7d",
+    "source": "https://www.ncei.noaa.gov/pub/data/sds/cdr/CDRs/SSMI_S_Brightness_Temperatures_CSU/AlgorithmDescriptionSSMI_01B-15.pdf"
+  },
+  "docs/gcos_245_ecv_requirements.pdf": {
+    "bytes": 10377302,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:58:50+00:00",
+    "sha256": "35f28cd9310b2301a4b03518576a9d929ed5c45b0fcb9871381157c89c3b9c4d",
+    "source": "https://meetings.wmo.int/INFCOM-2/InformationDocuments/INFCOM-2-INF06-1(11-2)-2022-GCOS-ECVS-REQUIREMENTS_en.pdf"
+  },
+  "docs/hoaps4_atbd.pdf": {
+    "bytes": 699283,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:18:34+00:00",
+    "sha256": "7c1062c56464242bb83510971e20656276e7d14303c4f65774fd1e77fd635215",
+    "source": "https://www.cmsaf.eu/SharedDocs/Literatur/document/2017/saf_cm_dwd_atbd_hoaps4_2_3_pdf.pdf?__blob=publicationFile"
+  },
+  "docs/hoaps4_product_user_manual.pdf": {
+    "bytes": 1987182,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:18:18+00:00",
+    "sha256": "f910cfcf1e9797d0aa766a7112efa7f4ff951b943e538e380b6d87719b826ee9",
+    "source": "https://www.cmsaf.eu/SharedDocs/Literatur/document/2017/saf_cm_dwd_pum_hoaps4_1_1_pdf.pdf?__blob=publicationFile"
+  },
+  "docs/hoaps4_validation_report.pdf": {
+    "bytes": 5835845,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:18:32+00:00",
+    "sha256": "1bd23ef567be6bd11ead8f9f159f74f8393ba919a41ce998aedec7bc6a9c560b",
+    "source": "https://www.cmsaf.eu/SharedDocs/Literatur/document/2017/saf_cm_dwd_val_hoaps4_1_2_pdf.pdf?__blob=publicationFile"
+  },
+  "docs/igra2-derived-format.txt": {
+    "bytes": 8877,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:18:43+00:00",
+    "sha256": "f38efc9331ebce04a2defb6c70cab00c58b5ee836b7268acf2b6a3178fe8be43",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-derived-format.txt"
+  },
+  "docs/igra2-readme.txt": {
+    "bytes": 13734,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:18:43+00:00",
+    "sha256": "cce34dc7dba4b80a2f301ae7a7d9cb2a1da5a0f69b430297cf8687b3a1977775",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-readme.txt"
+  },
+  "era5_tcwv_wind_sst_1988_2020.nc": {
+    "bytes": 455640030,
+    "request": {
+      "data_format": "netcdf",
+      "download_format": "unarchived",
+      "grid": [
+        0.5,
+        0.5
+      ],
+      "month": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "product_type": [
+        "monthly_averaged_reanalysis"
+      ],
+      "time": [
+        "00:00"
+      ],
+      "variable": [
+        "total_column_water_vapour",
+        "10m_wind_speed",
+        "sea_surface_temperature"
+      ],
+      "year": [
+        "1988",
+        "1989",
+        "1990",
+        "1991",
+        "1992",
+        "1993",
+        "1994",
+        "1995",
+        "1996",
+        "1997",
+        "1998",
+        "1999",
+        "2000",
+        "2001",
+        "2002",
+        "2003",
+        "2004",
+        "2005",
+        "2006",
+        "2007",
+        "2008",
+        "2009",
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020"
+      ]
+    },
+    "retrieved_utc": "2026-11-25T21:59:32+00:00",
+    "sha256": "e4bb6e91c27ce3ca5954591487b717b660867732b4639e6c60071a7a3c72322d",
+    "source": "reanalysis-era5-single-levels-monthly-means"
+  },
+  "gpcp_precip_monthly.nc": {
+    "bytes": 20357627,
+    "request": null,
+    "retrieved_utc": "2026-11-25T13:57:54+00:00",
+    "sha256": "f82d867432102665f9203ba01ef367c68463a37b81c23917f940dd1d8ccb8027",
+    "source": "https://downloads.psl.noaa.gov/Datasets/gpcp/precip.mon.mean.nc"
+  },
+  "hoaps_tcwv_icdr_2015_2020.zip": {
+    "bytes": 48058958,
+    "request": {
+      "climate_data_record_type": "icdr",
+      "month": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "origin": "c3s",
+      "temporal_aggregation": "monthly",
+      "variable": "all",
+      "year": [
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020"
+      ]
+    },
+    "retrieved_utc": "2026-11-25T14:18:28+00:00",
+    "sha256": "ed5112c0f191aeb6fdd4bda621604f321747e0327faed25faf615603e44ee3b6",
+    "source": "satellite-total-column-water-vapour-ocean"
+  },
+  "hoaps_tcwv_tcdr_1988_2014.zip": {
+    "bytes": 216422172,
+    "request": {
+      "climate_data_record_type": "tcdr",
+      "month": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "origin": "eumetsat",
+      "temporal_aggregation": "monthly",
+      "variable": "all",
+      "year": [
+        "1988",
+        "1989",
+        "1990",
+        "1991",
+        "1992",
+        "1993",
+        "1994",
+        "1995",
+        "1996",
+        "1997",
+        "1998",
+        "1999",
+        "2000",
+        "2001",
+        "2002",
+        "2003",
+        "2004",
+        "2005",
+        "2006",
+        "2007",
+        "2008",
+        "2009",
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014"
+      ]
+    },
+    "retrieved_utc": "2026-11-25T14:16:01+00:00",
+    "sha256": "2cb4e962deaccaa0e2487833fb3ffae37d4f2a501c18676e2a952b86e2495baf",
+    "source": "satellite-total-column-water-vapour-ocean"
+  },
+  "igra2-station-list.txt": {
+    "bytes": 260950,
+    "request": null,
+    "retrieved_utc": "2026-11-25T13:57:56+00:00",
+    "sha256": "5f0e4fa89653cb59cfb4e9eab5e39d00880896907ea1f9c8544c91f74aad36de",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-station-list.txt"
+  },
+  "nao_monthly.txt": {
+    "bytes": 19362,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:18:45+00:00",
+    "sha256": "0297c3df76d8fac850e8af9b394ff7df701c1e77e9eb768268ee9be12aebb3a5",
+    "source": "https://www.cpc.ncep.noaa.gov/products/precip/CWlink/pna/norm.nao.monthly.b5001.current.ascii"
+  },
+  "remss_merged_vapour_1988_2025.nc": {
+    "bytes": 118243415,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:26:34+00:00",
+    "sha256": "3fd79f92a026feb7c218f9666566671adcb0eb4de6766267364e879ead54b3b2",
+    "source": "https://data.remss.com/vapor/monthly_1deg/merged_vapor_1988-2025.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080105.nc": {
+    "bytes": 34875729,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:28:00+00:00",
+    "sha256": "72aa31615cb394d4d95bdea617d167f7153b942f082b95b5ced76449e786001e",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080105.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080120.nc": {
+    "bytes": 34941055,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:28:03+00:00",
+    "sha256": "dd90862824b3af66e648656c760018308b2230005883b6f5b531932c5f8712ee",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080120.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080205.nc": {
+    "bytes": 34905021,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:29:24+00:00",
+    "sha256": "f057760f17bfe3883268c0acb0f438b519d71e35971b92cccc71c623b479b032",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080205.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080220.nc": {
+    "bytes": 34995604,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:30:48+00:00",
+    "sha256": "85472c7f2bc317621aa885cecf6336c4144b019725ea6459bc9a20b1bfb9b669",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080220.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080305.nc": {
+    "bytes": 34307740,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:32:07+00:00",
+    "sha256": "b73c26249c1f277bbeb32302d3946a4f963ae52303dd9d65b3c8294bb7c6b04d",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080305.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080320.nc": {
+    "bytes": 34818617,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:33:29+00:00",
+    "sha256": "499b667e7bf3f94a96e8aff217de70309e572d626553fb18403d9cb0167207eb",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080320.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080405.nc": {
+    "bytes": 33190321,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:34:50+00:00",
+    "sha256": "a54b4aec30863a7c0116b59d98ee1983014491219194c51e46765ec6f6638e12",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080405.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080420.nc": {
+    "bytes": 34928018,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:38:12+00:00",
+    "sha256": "37c29f6554f83be5734a21a939ddffc670a1c9275ce8d5f720408fd9e97bac70",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080420.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080505.nc": {
+    "bytes": 33345845,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:39:33+00:00",
+    "sha256": "94e2cf8dc9fc2b1f8e90b13b722ed2f97b8e5223cf5a552479a98d19ab9d7427",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080505.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080520.nc": {
+    "bytes": 34844466,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:40:56+00:00",
+    "sha256": "c6324d3512dda92b8d79ee14644ffd7ebd4959287b9436d017d40eeb1c158af0",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080520.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080605.nc": {
+    "bytes": 33370007,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:42:20+00:00",
+    "sha256": "debc4e2885793afd3996f94dfab38a6f96091b625a7791395c7ca9cbc657693d",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080605.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080620.nc": {
+    "bytes": 34936703,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:43:42+00:00",
+    "sha256": "80185a82c2fbf87010304888e98426da62f93a42c0ac9cb2338634c19adb83b4",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080620.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080705.nc": {
+    "bytes": 34919422,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:45:06+00:00",
+    "sha256": "e88b2bd8de22ad810365c40f7ab673836c6585eb7059a3be3164900ba8dc30c1",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080705.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080720.nc": {
+    "bytes": 34901731,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:46:38+00:00",
+    "sha256": "1f130a84b59bcd5e9219e657c97edd3bd1f66c62978206eec70e5f6d726b13b6",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080720.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080805.nc": {
+    "bytes": 33114654,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:48:22+00:00",
+    "sha256": "04ded77f7ff58339cbf9cab2439797ab137ca7ea8ab101d754c81ab5c3af7b95",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080805.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080820.nc": {
+    "bytes": 34743558,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:49:42+00:00",
+    "sha256": "2b2fb274f4e0827010680f5a8d865446f8824521129bbc8ee0630306196affc3",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080820.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080905.nc": {
+    "bytes": 34795899,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:51:04+00:00",
+    "sha256": "612469e3f71c1cfa715621025782b32beb036e4d6952ff05cb81993038034dfb",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080905.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080920.nc": {
+    "bytes": 26928194,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:52:13+00:00",
+    "sha256": "593f11dfeda49199dd43b78090cae60563794d0c5490a937ae4aa2f47e612856",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20080920.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20081005.nc": {
+    "bytes": 34763235,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:53:33+00:00",
+    "sha256": "dc5a3e37ecf825d5ad494266d22c4bf3e6e5d4edde9d433fde646e29623fadc5",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20081005.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20081020.nc": {
+    "bytes": 34042220,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:55:00+00:00",
+    "sha256": "a5af87568a4917925a1c3fd530f3437962d2801ee6ba71a3aab700b53bbbead3",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20081020.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20081105.nc": {
+    "bytes": 34961560,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:56:23+00:00",
+    "sha256": "5c795f42098cf18b197339ec6be62b7be971e3ce1d0a52d85c176009c304a9a1",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20081105.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20081120.nc": {
+    "bytes": 35004810,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:59:00+00:00",
+    "sha256": "d43ef4e30c3aa6b03d50cf6739485707ffa81889f074f53a07b832876386f132",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20081120.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20081205.nc": {
+    "bytes": 31665314,
+    "request": null,
+    "retrieved_utc": "2026-11-25T23:57:39+00:00",
+    "sha256": "c75c0bd9928a13d137e5683113b1c5ae80a6a529e0803a59cbbcaa80c601793a",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20081205.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20081220.nc": {
+    "bytes": 35016555,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:00:26+00:00",
+    "sha256": "0e26e19353330b6b7158fa562069d21bbb687e1a970d4f9e2a7e5cdaba37f3cb",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2008/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20081220.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090105.nc": {
+    "bytes": 34822083,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:01:52+00:00",
+    "sha256": "3fadc3fdf57bd7a8200d5eaac25e9ba996f41a748fc24708f8be52e6bb08b384",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090105.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090120.nc": {
+    "bytes": 34877737,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:03:19+00:00",
+    "sha256": "70de366d617dbaf5ca2cadad3e9c8d5b73262b347aaefa00167c5e9250e68b55",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090120.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090205.nc": {
+    "bytes": 34760791,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:04:54+00:00",
+    "sha256": "2ccc815734127d5a70512aac18a8bc686ff858416ef18e3fa8c8884d1c1137de",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090205.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090220.nc": {
+    "bytes": 34926574,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:07:03+00:00",
+    "sha256": "814abe8f1465989f1de3917d32b7fddd7c2841f0e5657cf662b399b5bb77a018",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090220.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090305.nc": {
+    "bytes": 34931319,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:09:24+00:00",
+    "sha256": "ac097a2934205b7e3c81b72c75b603b0a2cd53dbea0aaf3157d2a6dbcb5aed87",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090305.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090320.nc": {
+    "bytes": 34825360,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:11:10+00:00",
+    "sha256": "5e3f1a1c288a93c1ab487f2f82c21e24af5b20c4a74681fae385aa0605fef838",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090320.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090405.nc": {
+    "bytes": 34745547,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:12:31+00:00",
+    "sha256": "42df1113e6c12fc1ba8317efa1807a1b7c606215a7b4df797b67da9feeef5263",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090405.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090420.nc": {
+    "bytes": 34864257,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:13:54+00:00",
+    "sha256": "c33f6bb535f18c09040280263353839465dbc018192bfd687461c7c477e3e3ef",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090420.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090505.nc": {
+    "bytes": 34773810,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:15:17+00:00",
+    "sha256": "55a9e0e06d69571572307cd2585c0bb7e728d2e04664215ad1760d63172516ad",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090505.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090520.nc": {
+    "bytes": 33419988,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:16:35+00:00",
+    "sha256": "a9c7286bf5f0d42e8af86f04890eb6cb74bb0f1a16cf86296668d03da45f23d6",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090520.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090605.nc": {
+    "bytes": 34764546,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:17:58+00:00",
+    "sha256": "de766d72ddc9950e01bb3228e35519c2356078c48544f26c556e273f76d7c4f1",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090605.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090620.nc": {
+    "bytes": 34831219,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:53:43+00:00",
+    "sha256": "0327da822a49be2d65b60bd2bc83d8985d305d7bd11be665fa82cfa7ba40b14b",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090620.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090705.nc": {
+    "bytes": 34797473,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:19:37+00:00",
+    "sha256": "12d020b5e4f7a0d57fadbb327d16b0989d1ea3f3a743594b16ce86042c66bbc4",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090705.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090720.nc": {
+    "bytes": 34828063,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:55:33+00:00",
+    "sha256": "a875484ebcb2c8bc6a4fdadb12a38244e6d172117628d78da37d3f6d65d6f6b2",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090720.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090805.nc": {
+    "bytes": 34676550,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:57:39+00:00",
+    "sha256": "510f14cfa557fa90b5a2e6dcea6f3be43876140df895c927845f7cb192f743ed",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090805.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090820.nc": {
+    "bytes": 20239774,
+    "request": null,
+    "retrieved_utc": "2026-11-26T00:58:56+00:00",
+    "sha256": "fbbc629e5f2c6a25b8dd8a3c87409a1b5c88a2395de4b77135064c46268ca602",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090820.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090905.nc": {
+    "bytes": 34812201,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:02:04+00:00",
+    "sha256": "86a7480f992fab75f8ff1a541f2b86f144704745213ee066471f8d7ef14c3a0e",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090905.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090920.nc": {
+    "bytes": 34791638,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:00:43+00:00",
+    "sha256": "fc29615dfb13db2f82f7eebe712b9f82f4bdd99f6606f78dc182b895c3d44e30",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20090920.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20091005.nc": {
+    "bytes": 34828825,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:15:11+00:00",
+    "sha256": "883b10b5918645b98afedb3e998fe70dd431a925ab43467581ccd170780d4ca3",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20091005.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20091020.nc": {
+    "bytes": 34845762,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:16:51+00:00",
+    "sha256": "22ea2be2639a2e6f1e09d0da592a6915927e2b29538c0e60531cf0df51328e69",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20091020.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20091105.nc": {
+    "bytes": 34895074,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:18:18+00:00",
+    "sha256": "f424fc6be34990cd7fe05d9b1d4f9dd5757dac989dba605b64def7ed4fb669a9",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20091105.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20091120.nc": {
+    "bytes": 34978392,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:19:43+00:00",
+    "sha256": "1fec1904613a82084198704e4fa141ed75d64af5cc223df54163dd09e3420a0e",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20091120.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20091205.nc": {
+    "bytes": 34889815,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:21:05+00:00",
+    "sha256": "8604a443a5eca43890084fdd86bd77c979100d46c5215408bf232ee985ef0af2",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20091205.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20091220.nc": {
+    "bytes": 34771055,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:22:33+00:00",
+    "sha256": "74630062c44c42685e404fc8ab9c636bfde59b095a77c00509da74d7bb9cd162",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2009/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20091220.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150105.nc": {
+    "bytes": 35035413,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:24:02+00:00",
+    "sha256": "49d7e8382c6d28e65bc5b5d0013114bd72c13d5a2726307f16e0868ffc377a1b",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150105.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150120.nc": {
+    "bytes": 35101051,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:25:37+00:00",
+    "sha256": "730c9a503ccc49cb1c26fe7aedceed21035c0c39dd9a7707646829dd93d272a6",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150120.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150205.nc": {
+    "bytes": 34971435,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:26:59+00:00",
+    "sha256": "139f7da67b91230116f2756b045b6402da02035d51da10f439fc78caa4760acd",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150205.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150220.nc": {
+    "bytes": 35052850,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:28:27+00:00",
+    "sha256": "fad5869cee852b2547b92f88cde295cf6cac0ebe14c350c07541fd49fba0a94e",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150220.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150305.nc": {
+    "bytes": 35005463,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:30:22+00:00",
+    "sha256": "02df36c2e9e0302f655a1a4f6d35a2786a4791af5e58dd3e6d31ede2d3675d4a",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150305.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150320.nc": {
+    "bytes": 35007055,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:32:04+00:00",
+    "sha256": "b735279b5ead762b43be913dbfe5d06afabf9590ea498b8024e06950e5cdea1f",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150320.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150405.nc": {
+    "bytes": 33336091,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:34:15+00:00",
+    "sha256": "85a90a3a2d5d34f7bf267b8d2e7348e5ee597d682a1fe55f397d6753b89415a4",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150405.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150420.nc": {
+    "bytes": 34911757,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:35:35+00:00",
+    "sha256": "95eeed75405ebf18b2b720090b8fc0486552b9bede14b06ed1bb8c4f80984889",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150420.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150505.nc": {
+    "bytes": 25644413,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:36:51+00:00",
+    "sha256": "42705a1d4105c987951ff4c92e83aaffabf78d1b09be9133171b30ca1e5958ce",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150505.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150520.nc": {
+    "bytes": 25654452,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:37:58+00:00",
+    "sha256": "862bd1aec9c73414698719d75f4b21815d779863bd535f2f08be84357aec21f2",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150520.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150605.nc": {
+    "bytes": 25312267,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:39:00+00:00",
+    "sha256": "66bff334c51491bbaf45813063d1d598952df045a85cd8ce9e940a7c02c4d298",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150605.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150620.nc": {
+    "bytes": 25652139,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:40:20+00:00",
+    "sha256": "9bbb48c6bdefbcbb585edb9e1dad6364c6a3424b4ea5a45bb8a7e93a616a86f1",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150620.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150705.nc": {
+    "bytes": 25399111,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:41:24+00:00",
+    "sha256": "9b29f8c441e818b3e09f94446a8cd6f13a405e1b645f1c3a66d67bb3490b0c40",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150705.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150720.nc": {
+    "bytes": 25504408,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:42:24+00:00",
+    "sha256": "0db5e018a97b3007d090b389105462beab672e50b69121a11c56ba7fdbc23288",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150720.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150805.nc": {
+    "bytes": 25023737,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:44:10+00:00",
+    "sha256": "7fcd04c0f2874a34e7701b74999df8d205142aa1dad5b3d4175faaa0e709a160",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150805.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150820.nc": {
+    "bytes": 25098634,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:49:32+00:00",
+    "sha256": "34e4fe18f53b5ccbbf4ac46cff2572e08b2e924aed54abbfb9c38620795b263f",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150820.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150905.nc": {
+    "bytes": 32666034,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:50:50+00:00",
+    "sha256": "bf8746525c76910d3ee3c8d4d7d0017e722b188d79930bdd821740a5c4019060",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150905.nc"
+  }
+}

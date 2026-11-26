@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "owcc"
+version = "0.1.0"
+description = "Water vapour and precipitation over the ocean: processing, validation and release of climate data records"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "xarray",
+    "netCDF4",
+    "h5netcdf",
+    "dask",
+    "matplotlib",
+    "scikit-learn",
+    "cdsapi",
+    "pyrtlib",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "httpx"]
+app = ["fastapi", "uvicorn"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
