@@ -30,6 +30,7 @@ record and the user documentation are being completed.
 | Climate service | `owcc.service`, `owcc.app` | normals 1991-2020, indicators, bulletin, web service |
 | Diagnostics | `owcc.diagnostics`, `owcc.sections` | patterns of variability, bootstrap, latitude sections |
 | Release | `owcc.release` | checklist, decision and validation report |
+| Briefing | `owcc.briefing` | German summary and slides filled from the result tables |
 
 ## Run
 

@@ -24,6 +24,7 @@ dependencies = [
 [project.optional-dependencies]
 test = ["pytest", "httpx"]
 app = ["fastapi", "uvicorn"]
+slides = ["python-pptx"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

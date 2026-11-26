@@ -1,4 +1,796 @@
 {
+  "arco/era5_20080105.nc": {
+    "bytes": 3851686,
+    "request": {
+      "date": "2008-01-05",
+      "hours": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T01:56:12+00:00",
+    "sha256": "daa479b40a88bdae074b4e0217c56f8cf628a4234f325a8ec6433c609ad7bca6",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20080205.nc": {
+    "bytes": 3846005,
+    "request": {
+      "date": "2008-02-05",
+      "hours": [
+        1,
+        7,
+        13,
+        19
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T02:21:30+00:00",
+    "sha256": "0f20c0a4c1df9a176360b2d152a2af1d260fb070b439e4da20579660411f07c9",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20080305.nc": {
+    "bytes": 3822683,
+    "request": {
+      "date": "2008-03-05",
+      "hours": [
+        2,
+        8,
+        14,
+        20
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T02:40:14+00:00",
+    "sha256": "9dded5cf69fda3ba1a7a66a3bab6f49d9d40cd477109500e019d675a17414da5",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20080405.nc": {
+    "bytes": 3870708,
+    "request": {
+      "date": "2008-04-05",
+      "hours": [
+        3,
+        9,
+        15,
+        21
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T02:46:12+00:00",
+    "sha256": "1f5bb6eb867b7448f8611606559215543a8009f6b493db891e89018ba889f57d",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20080505.nc": {
+    "bytes": 3877445,
+    "request": {
+      "date": "2008-05-05",
+      "hours": [
+        4,
+        10,
+        16,
+        22
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T03:04:41+00:00",
+    "sha256": "f116886ff9132dde112907f8f2da1c6552c6b1a9c1f4522a54d779fa61866c8c",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20080605.nc": {
+    "bytes": 3862633,
+    "request": {
+      "date": "2008-06-05",
+      "hours": [
+        5,
+        11,
+        17,
+        23
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T03:29:31+00:00",
+    "sha256": "daeaf75a5206e0cfca6209a2d075074ea01ca45b6a66faf7e51cb3528df56e5f",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20080705.nc": {
+    "bytes": 3879041,
+    "request": {
+      "date": "2008-07-05",
+      "hours": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T03:48:29+00:00",
+    "sha256": "415ade5923ce896b4a666d56eac76f3ac941d086aff30c60222e5146946deee8",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20080805.nc": {
+    "bytes": 3887731,
+    "request": {
+      "date": "2008-08-05",
+      "hours": [
+        1,
+        7,
+        13,
+        19
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T03:55:34+00:00",
+    "sha256": "5a634cb7b9688869da0135796f0b7ab3779c949b07d2531a1907549a4d394df1",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20080905.nc": {
+    "bytes": 3880528,
+    "request": {
+      "date": "2008-09-05",
+      "hours": [
+        2,
+        8,
+        14,
+        20
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T04:11:30+00:00",
+    "sha256": "4a0220e074cb60169906f96eca936906d1dff99099129e8aa564bc25d0b4dfdf",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20081005.nc": {
+    "bytes": 3863823,
+    "request": {
+      "date": "2008-10-05",
+      "hours": [
+        3,
+        9,
+        15,
+        21
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T04:30:32+00:00",
+    "sha256": "10dd7c6fbe23519d1dc5a1e402038b9d09615056d9d4e599b19b2ad18fe550a1",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20081105.nc": {
+    "bytes": 3877476,
+    "request": {
+      "date": "2008-11-05",
+      "hours": [
+        4,
+        10,
+        16,
+        22
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T04:52:41+00:00",
+    "sha256": "bfff708d6f38c475e0c89a5811a6f9269eeffba7d5f6a0832a85e73b19bc1878",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20081205.nc": {
+    "bytes": 3868908,
+    "request": {
+      "date": "2008-12-05",
+      "hours": [
+        5,
+        11,
+        17,
+        23
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T04:59:35+00:00",
+    "sha256": "548e24f9d858127751d89d4f5375733132917b375e25d586fe44ec499377be8f",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20090105.nc": {
+    "bytes": 3860569,
+    "request": {
+      "date": "2009-01-05",
+      "hours": [
+        2,
+        8,
+        14,
+        20
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T02:02:23+00:00",
+    "sha256": "542c1ca4f05dc3d74e653440e4978806681f55217c2ce031599614532abc3881",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20090205.nc": {
+    "bytes": 3841219,
+    "request": {
+      "date": "2009-02-05",
+      "hours": [
+        3,
+        9,
+        15,
+        21
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T02:20:37+00:00",
+    "sha256": "7795e8dfddb481371f9117a5fac58261993ad2b219155796a88f41cf93b04835",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20090305.nc": {
+    "bytes": 3843367,
+    "request": {
+      "date": "2009-03-05",
+      "hours": [
+        4,
+        10,
+        16,
+        22
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T02:41:49+00:00",
+    "sha256": "7268b977d81b99345360b8943af9c642b7a3ea8f95240bc4606509f94453355b",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20090405.nc": {
+    "bytes": 3861017,
+    "request": {
+      "date": "2009-04-05",
+      "hours": [
+        5,
+        11,
+        17,
+        23
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T03:02:05+00:00",
+    "sha256": "dabe14122049bb490007ce7236b10618bd910f009b1041be6ae36c66542c1b00",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20090505.nc": {
+    "bytes": 3862627,
+    "request": {
+      "date": "2009-05-05",
+      "hours": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T03:09:31+00:00",
+    "sha256": "e7d91169b4a2cec4e65a92284e623235690c9cfdd7d838ff800f1d3ee5fec3d2",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20090605.nc": {
+    "bytes": 3869108,
+    "request": {
+      "date": "2009-06-05",
+      "hours": [
+        1,
+        7,
+        13,
+        19
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T03:30:41+00:00",
+    "sha256": "027492f01e034f9ed75810cd8b90f7a89de3232d5edbe467d2a26586766f89e8",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20090705.nc": {
+    "bytes": 3889761,
+    "request": {
+      "date": "2009-07-05",
+      "hours": [
+        2,
+        8,
+        14,
+        20
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T03:49:39+00:00",
+    "sha256": "401d11f777a1007c76e74bd88e108f0498a54033a8d56be6b436ee334269a227",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20090805.nc": {
+    "bytes": 3882537,
+    "request": {
+      "date": "2009-08-05",
+      "hours": [
+        3,
+        9,
+        15,
+        21
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T04:09:14+00:00",
+    "sha256": "ff350890f32bd4383278c2dc99822ee297b8c7a5477362dad0e562f7d44b0160",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20090905.nc": {
+    "bytes": 3867134,
+    "request": {
+      "date": "2009-09-05",
+      "hours": [
+        4,
+        10,
+        16,
+        22
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T04:16:40+00:00",
+    "sha256": "c07234402699e2aa3298e9a518f56cdd17f286e67c185b12f120d997d6e84209",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20091005.nc": {
+    "bytes": 3878760,
+    "request": {
+      "date": "2009-10-05",
+      "hours": [
+        5,
+        11,
+        17,
+        23
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T04:31:53+00:00",
+    "sha256": "ae3bf927734243ce168a459339f0d1d09ef8956cbe67dd82b69cbf0dca271ff6",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20091105.nc": {
+    "bytes": 3853731,
+    "request": {
+      "date": "2009-11-05",
+      "hours": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T04:53:51+00:00",
+    "sha256": "6c7882eff02c1cc4fe2418e70b8a696bc96b900e145dcfd725316967dd4b0475",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20091205.nc": {
+    "bytes": 3855777,
+    "request": {
+      "date": "2009-12-05",
+      "hours": [
+        1,
+        7,
+        13,
+        19
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T05:11:06+00:00",
+    "sha256": "a4110c607c10f92d6a7f4fb0b74edc425ec7601f8513292ea707dc0b91275872",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20150105.nc": {
+    "bytes": 3830895,
+    "request": {
+      "date": "2015-01-05",
+      "hours": [
+        4,
+        10,
+        16,
+        22
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T02:21:28+00:00",
+    "sha256": "2285031e4a84c3a50e548aa8bb076325b2ce503127c88316fe3723845ce81984",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20150205.nc": {
+    "bytes": 3830179,
+    "request": {
+      "date": "2015-02-05",
+      "hours": [
+        5,
+        11,
+        17,
+        23
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T02:26:46+00:00",
+    "sha256": "6b8ed3a300b0842f18a591557847e23b57762959a7523272344f11d896c8e1b5",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20150305.nc": {
+    "bytes": 3868605,
+    "request": {
+      "date": "2015-03-05",
+      "hours": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T02:39:35+00:00",
+    "sha256": "5b14036116d9acf468eedd2118d7c00e664be4d1e56aa07654ebd5eec402e95a",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20150405.nc": {
+    "bytes": 3866227,
+    "request": {
+      "date": "2015-04-05",
+      "hours": [
+        1,
+        7,
+        13,
+        19
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T03:02:59+00:00",
+    "sha256": "5c3316e25cf8d7b135228766eb1c578a453b41831320365891df326305cf6f28",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20150505.nc": {
+    "bytes": 3857824,
+    "request": {
+      "date": "2015-05-05",
+      "hours": [
+        2,
+        8,
+        14,
+        20
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T03:28:16+00:00",
+    "sha256": "5c4407d8dbe0a272eaafa7f233b067421e89bb1cdfeaf55ad2060910583810a6",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20150605.nc": {
+    "bytes": 3870814,
+    "request": {
+      "date": "2015-06-05",
+      "hours": [
+        3,
+        9,
+        15,
+        21
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T03:35:14+00:00",
+    "sha256": "a134e69f890cee13cb424bdf446e73f3cc7677537b575c01217a0751e215602d",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20150705.nc": {
+    "bytes": 3874342,
+    "request": {
+      "date": "2015-07-05",
+      "hours": [
+        4,
+        10,
+        16,
+        22
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T03:50:42+00:00",
+    "sha256": "c1dc49e62a19a8f78fe86801611be85d84c1469690398ddb7333200608e86ce7",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20150805.nc": {
+    "bytes": 3878643,
+    "request": {
+      "date": "2015-08-05",
+      "hours": [
+        5,
+        11,
+        17,
+        23
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T04:10:17+00:00",
+    "sha256": "e9c0ce0c9be72b5e825c8e62036ba6c519f77a8aa625172dde0343f9f92a4655",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20150905.nc": {
+    "bytes": 3861766,
+    "request": {
+      "date": "2015-09-05",
+      "hours": [
+        0,
+        6,
+        12,
+        18
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T04:29:34+00:00",
+    "sha256": "f4855c2923d6a1347501d8a58a36ba76b7b62003572d57c2110be07f3ad6109b",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20151005.nc": {
+    "bytes": 3879473,
+    "request": {
+      "date": "2015-10-05",
+      "hours": [
+        1,
+        7,
+        13,
+        19
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T04:36:53+00:00",
+    "sha256": "7d8eb7d357049f744c089c0d5fe14d8f9697b168c8544da38a78497071bd2ad3",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20151105.nc": {
+    "bytes": 3891980,
+    "request": {
+      "date": "2015-11-05",
+      "hours": [
+        2,
+        8,
+        14,
+        20
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T04:54:58+00:00",
+    "sha256": "fa9601c82c2f334fa9726af45b287ae6a3ae097de013b63c4bef5e0d4313c8c8",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
+  "arco/era5_20151205.nc": {
+    "bytes": 3856828,
+    "request": {
+      "date": "2015-12-05",
+      "hours": [
+        3,
+        9,
+        15,
+        21
+      ],
+      "variables": [
+        "tcwv",
+        "tclw",
+        "u10",
+        "v10",
+        "tp"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T05:12:00+00:00",
+    "sha256": "814413272e0050724792682553ba9d5f8ed08319f5ac5a0a9d7386e41e4f3489",
+    "source": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+  },
   "clara_a3_cloud_fraction_1988_1997.zip": {
     "bytes": 661811389,
     "request": {
@@ -289,6 +1081,48 @@
     "retrieved_utc": "2026-11-25T14:16:01+00:00",
     "sha256": "2cb4e962deaccaa0e2487833fb3ffae37d4f2a501c18676e2a952b86e2495baf",
     "source": "satellite-total-column-water-vapour-ocean"
+  },
+  "igra/CWM00091843-drvd.txt.zip": {
+    "bytes": 13492473,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:03:41+00:00",
+    "sha256": "2b4d3cd2145d86fd3671ab5cdcaf5374663f05a57fa9c46458adb3101059349f",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/CWM00091843-drvd.txt.zip"
+  },
+  "igra/FPM00091948-drvd.txt.zip": {
+    "bytes": 24606844,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:18:29+00:00",
+    "sha256": "b03f6c166b8b9cdb2a9258199c5827fa67e83da5098f3c195955cbfdc5042812",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/FPM00091948-drvd.txt.zip"
+  },
+  "igra/FPM00091958-drvd.txt.zip": {
+    "bytes": 34469094,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:28:52+00:00",
+    "sha256": "4b1da7690bfbdce162a5fce2ca72873bbb5cbc5dc7b6367a342433d0b02976a5",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/FPM00091958-drvd.txt.zip"
+  },
+  "igra/NZM00093997-drvd.txt.zip": {
+    "bytes": 25436876,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:22:38+00:00",
+    "sha256": "d5917f54f9906b92a2574faa9d91d46376079fde55535611f952c57d4dffe7af",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/NZM00093997-drvd.txt.zip"
+  },
+  "igra/REM00061980-drvd.txt.zip": {
+    "bytes": 14364261,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:08:57+00:00",
+    "sha256": "72dbb01a32b12f90fcc3d0e963025ab9cf4355bb770039168a1086fd582a9018",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/REM00061980-drvd.txt.zip"
+  },
+  "igra/TVM00091643-drvd.txt.zip": {
+    "bytes": 27267892,
+    "request": null,
+    "retrieved_utc": "2026-11-26T05:23:57+00:00",
+    "sha256": "a594a86cae3c1c999668b960b399d855497e045f0c8fe713a9ebc416d73c8468",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/TVM00091643-drvd.txt.zip"
   },
   "igra2-station-list.txt": {
     "bytes": 260950,
@@ -765,5 +1599,26 @@
     "retrieved_utc": "2026-11-26T01:50:50+00:00",
     "sha256": "bf8746525c76910d3ee3c8d4d7d0017e722b188d79930bdd821740a5c4019060",
     "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20150905.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20151005.nc": {
+    "bytes": 34791681,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:59:33+00:00",
+    "sha256": "4b87fabe314ccab223b36a5a415c505f170daa863257c1f9382d0e2877e07c1d",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20151005.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20151105.nc": {
+    "bytes": 34865215,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:59:37+00:00",
+    "sha256": "a33a73d38501f62c0885608223ea80d061e71797cdcf6df904cc2fc814258c8f",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20151105.nc"
+  },
+  "tb/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20151205.nc": {
+    "bytes": 34374016,
+    "request": null,
+    "retrieved_utc": "2026-11-26T01:59:34+00:00",
+    "sha256": "462085af0852d0be8f68056c2537730b2c73966a13416b69a5e91c89ea8fc206",
+    "source": "https://www.ncei.noaa.gov/data/ssmis-brightness-temperature-csu/access/FCDR-GRID/2015/CSU_SSMIS_FCDR-GRID_V02R00_F16_D20151205.nc"
   }
 }
