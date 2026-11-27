@@ -79,16 +79,41 @@ def column_water(z: np.ndarray, t: np.ndarray, p: np.ndarray, rh: np.ndarray) ->
     return float(np.sum(0.5 * (density[1:] + density[:-1]) * np.diff(height)))
 
 
+def downwelling(z, p, t, rh, frequencies: np.ndarray, incidence: float = INCIDENCE,
+                cloud=None) -> np.ndarray:
+    """Sky brightness temperature at the surface along the reflected path.
+
+    From the satellite the library adds the surface emission to the atmosphere but
+    leaves out the sky radiation that the surface reflects, so it is computed here.
+    `cloud` is (base and top heights, liquid water density profile).
+    """
+    from pyrtlib.tb_spectrum import TbCloudRTE
+
+    model = TbCloudRTE(z, p, t, rh, frequencies, angles=np.array([90.0 - incidence]),
+                       from_sat=False, cloudy=cloud is not None)
+    model.init_absmdl("R19SD")
+    model.satellite = False
+    if cloud is not None:
+        model.init_cloudy(cloud[0], np.zeros_like(cloud[1]), cloud[1])
+    return model.execute()["tbtotal"].to_numpy(dtype=float)
+
+
 def simulate(z, p, t, rh, channel: str) -> float:
+    """Brightness temperature at the satellite over a flat sea, with the reflected sky."""
     from pyrtlib.tb_spectrum import TbCloudRTE
 
     frequency, polarisation = CHANNELS[channel]
-    model = TbCloudRTE(z, p, t, rh, np.array([frequency]),
+    frequencies = np.array([frequency])
+    model = TbCloudRTE(z, p, t, rh, frequencies,
                        angles=np.array([90.0 - INCIDENCE]), from_sat=True)
     model.init_absmdl("R19SD")
     model.satellite = True
-    model.emissivity = emissivity(frequency, float(t[0]), polarisation)
-    return float(model.execute()["tbtotal"].iloc[0])
+    e = emissivity(frequency, float(t[0]), polarisation)
+    model.emissivity = e
+    upward = model.execute().iloc[0]
+    transmission = np.exp(-(upward["tauwet"] + upward["taudry"]))
+    sky = downwelling(z, p, t, rh, frequencies)[0]
+    return float(upward["tbtotal"] + (1 - e) * transmission * sky)
 
 
 def main() -> int:

@@ -1,6 +1,6 @@
 # Product user manual
 
-Version 0.1.0. A research study on open data, not a product of CM SAF, EUMETSAT
+Version 0.2.0. A research study on open data, not a product of CM SAF, EUMETSAT
 or DWD. Read the validation report of the same version before using a result.
 
 ## What you can use
@@ -16,6 +16,12 @@ or DWD. Read the validation report of the same version before using a result.
 | `radiosondes/summary.csv`, `stations.csv` | comparison with island radiosondes | kg m-2 |
 | `retrieval/metrics.csv`, `rain_detection.csv` | retrieval scores against ERA5 | |
 | `clouds/summary.csv`, `monthly_anomalies.csv` | cloud fraction over the ocean | % |
+| `clouds/reference_trends.csv`, `reference_differences.csv` | CLARA-A3 against ISCCP, 1988-2016 | % |
+| `homogeneity/trend_variants.csv` | vapour trends with steps removed (sensitivity) | kg m-2 per decade |
+| `drift/stations.csv`, `networks.csv` | analysis of the drift against radiosondes | kg m-2 per decade |
+| `onedvar/departures.csv`, `metrics.csv` | simulated against measured temperatures, 1D-Var | K, kg m-2 |
+| `onedvar/differences.csv`, `coverage.csv` | interval of the method differences, check of the stated uncertainty | kg m-2, share |
+| `extremes/largest_precipitation.csv` | the largest rain values with their support | mm per day |
 | `briefing/` | German summary and slides | |
 | `users/traceability.csv` | user requirements and their state | |
 | `release/validation_report.md`, `checklist.csv` | checks and release decision | |

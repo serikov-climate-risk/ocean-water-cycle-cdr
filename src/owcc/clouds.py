@@ -1,9 +1,10 @@
 """Cloud fraction over the ocean from CLARA-A3, next to water vapour and precipitation.
 
 CLARA-A3 comes from the AVHRR imagers, so it does not share instruments with the
-microwave records. There is no independent cloud reference on disk: the stage
-reports trends, steps in the series, the uncertainty stated by the product and
-how monthly cloud anomalies move with vapour and rain.
+microwave records. The stage reports trends, steps in the series, the uncertainty
+stated by the product, how monthly cloud anomalies move with vapour and rain, and
+a comparison with ISCCP H (1988-2016) when it is on disk. ISCCP also uses AVHRR
+on the polar orbits, so it is a second record and not an independent truth.
 
 Usage: python -m owcc.clouds  (after owcc.vapour and owcc.fluxes)
 """
@@ -21,8 +22,8 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from owcc import grid, series, vapour
-from owcc.download import RAW, ROOT, load_manifest
+from owcc import compare, grid, isccp, series, vapour
+from owcc.download import RAW, ROOT, done, load_manifest
 
 OUT = ROOT / "outputs" / "clouds"
 CACHE = ROOT / "data" / "processed" / "clara_cloud_fraction_1deg.nc"
@@ -83,6 +84,22 @@ def build_cube() -> xr.Dataset:
     return cube
 
 
+def against_reference(cube: xr.Dataset, reference: xr.DataArray, ocean: np.ndarray):
+    """CLARA-A3 and ISCCP on the same cells and months: trends, differences, steps."""
+    time = pd.DatetimeIndex(cube["time"].values).intersection(
+        pd.DatetimeIndex(reference["time"].values))
+    records = {"clara": cube["cloud_fraction"].sel(time=time).values,
+               "isccp": reference.sel(time=time).values}
+    records = {name: np.where(ocean[None], v, np.nan) for name, v in records.items()}
+    departures, levels, _ = compare.regional_series(records, time, grid.LAT, vapour.REGIONS,
+                                                    (1991, 2016))
+    period = {f"{time[0].year}-{time[-1].year}": (time[0].year, time[-1].year)}
+    trends, differences, breaks = compare.tables(
+        departures, levels, time, "clara", list(records), list(vapour.REGIONS), period)
+    lines = {f"{region}__{name}": v for (region, name), v in departures.items()}
+    return trends, differences, breaks, pd.DataFrame(lines, index=time)
+
+
 def main() -> int:
     cube = build_cube()
     water = vapour.build_cube()
@@ -128,14 +145,34 @@ def main() -> int:
     table.to_csv(OUT / "summary.csv", index=False, float_format="%.5g")
     pd.DataFrame(monthly, index=time).to_csv(OUT / "monthly_anomalies.csv",
                                              index_label="month", float_format="%.5g")
+    second = None
+    if done(isccp.COMBINED):
+        with xr.open_dataset(RAW / isccp.COMBINED) as data:
+            found = against_reference(cube, data["cloud_fraction"].load(), ocean)
+        for name, rows_ in zip(("trends", "differences", "breaks"), found):
+            pd.DataFrame(rows_).to_csv(OUT / f"reference_{name}.csv", index=False,
+                                       float_format="%.5g")
+        second = found[3]
+        print(pd.DataFrame(found[1]).to_string(index=False,
+                                               float_format=lambda v: f"{v:.3f}"))
+        print(pd.DataFrame(found[0])[["region", "record", "per_decade", "low", "high"]].to_string(
+            index=False, float_format=lambda v: f"{v:.3f}"))
     figure, axes = plt.subplots(len(monthly), 1, figsize=(9, 9), sharex=True)
     for axis, (region, values) in zip(axes, monthly.items()):
-        line = pd.Series(values, index=time)
-        axis.plot(line.index, line.values, linewidth=0.6)
-        axis.plot(line.index, line.rolling(12, center=True).mean(), linewidth=1.5)
+        if second is None:
+            line = pd.Series(values, index=time)
+            axis.plot(line.index, line.values, linewidth=0.6)
+            axis.plot(line.index, line.rolling(12, center=True).mean(), linewidth=1.5)
+        else:  # both records on the same cells, months and base period
+            for record, label in (("clara", "CLARA-A3"), ("isccp", "ISCCP H")):
+                line = second[f"{region}__{record}"].rolling(12, center=True).mean()
+                axis.plot(line.index, line.values, linewidth=1.5, label=label)
+            axis.legend(fontsize=7)
         axis.set_title(region.replace("_", " "), fontsize=9)
         axis.axhline(0, color="black", linewidth=0.5)
-    figure.suptitle("CLARA-A3 cloud fraction anomaly over the ocean (%)", fontsize=10)
+    figure.suptitle("Cloud fraction anomaly over the ocean (%)"
+                    + (", 12-month means, same cells, 1988-2016" if second is not None
+                       else ", CLARA-A3"), fontsize=10)
     figure.tight_layout()
     figure.savefig(OUT / "cloud_fraction.png", dpi=130)
     plt.close(figure)

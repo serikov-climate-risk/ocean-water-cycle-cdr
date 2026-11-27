@@ -30,7 +30,11 @@ RATINGS = {"goal": "Ziel erreicht", "breakthrough": "Breakthrough erreicht",
 
 def number(value: float, digits: int = 2, sign: bool = False) -> str:
     """German number format with a decimal comma."""
-    return f"{value:{'+' if sign else ''}.{digits}f}".replace(".", ",")
+    text = f"{value:{'+' if sign else ''}.{digits}f}"
+    if float(text) == 0:
+        text = text.lstrip("+-")  # no "-0,00"
+    # a real minus sign, so that no line breaks between the sign and the number
+    return text.replace(".", ",").replace("-", "−")
 
 
 def table(path: str) -> pd.DataFrame | None:
@@ -172,11 +176,123 @@ def sensitivity_sentence() -> str | None:
             f"ruhige See): {first}.")
 
 
+def step_sentence() -> str | None:
+    variants = table("homogeneity/trend_variants.csv")
+    if variants is None:
+        return None
+    here = variants[variants.region == "global_70"].set_index("variant")
+    trend = here["per_decade"]
+    text = (f"Sensitivitätstest global (keine Korrektur), HOAPS in kg/m² je Jahrzehnt: wie "
+            f"freigegeben {number(trend['as released'])}, ohne die Sprünge gegen ERA5 "
+            f"{number(trend['steps against era5 removed'])}, ohne die Sprünge gegen RSS "
+            f"{number(trend['steps against remss removed'])}.")
+    cut = here[here.index.str.startswith("from ")]
+    if len(cut):
+        year, month = cut.index[0].removeprefix("from ").split("-")
+        row = cut.iloc[0]
+        text += (f" Ab {month}/{year}: HOAPS {number(row['per_decade'])}, ERA5 "
+                 f"{number(row['era5_same_months'])}, RSS {number(row['remss_same_months'])}.")
+    return text
+
+
+def method_rows() -> list[list[str]] | None:
+    metrics = table("onedvar/metrics.csv")
+    if metrics is None:
+        return None
+    labels = {"background": "Hintergrund (Klimatologie)", "onedvar": "vereinfachtes 1D-Var",
+              "statistical": "Regression, mit ERA5 trainiert", "era5": "ERA5"}
+    chosen = metrics[metrics.subset == "all"].copy()
+    chosen["year"] = chosen["year"].astype(str)
+    chosen = chosen.set_index(["method", "year"])
+    rows = [["Wasserdampf gegen Sonden (kg/m²)", "RMSE 2009", "RMSE 2015", "RMSE beide",
+             "Bias beide"]]
+    for method, label in labels.items():
+        rows.append([label,
+                     *(number(chosen.loc[(method, y), "rmse"]) for y in ("2009", "2015", "both")),
+                     number(chosen.loc[(method, "both"), "bias"], sign=True)])
+    return rows
+
+
+def onedvar_sentences() -> list[str]:
+    summary = load_json("onedvar/summary.json")
+    departures = table("onedvar/departures.csv")
+    if summary is None or departures is None:
+        return []
+    test = departures[departures["sample"] != "training 2008"].set_index("channel")
+    before = test["mean_before"]
+    return [
+        f"{summary['test']} Testfälle (2009, 2015) an {summary['stations']} Inselstationen; "
+        f"Anpassung nur mit {summary['training']} Fällen aus 2008.",
+        f"Gemessen minus simuliert ohne Anpassung (Testfälle): 19V {number(before['19v'], 1)} K, "
+        f"19H {number(before['19h'], 1)} K; in H-Polarisation wächst die Abweichung mit dem Wind "
+        "(ebene See im Modell).",
+        f"Die angegebene Unsicherheit des 1D-Var ist zu klein: Nur "
+        f"{number(100 * summary['share_within_one_stated_sigma'], 0)} % der Fehler liegen "
+        "innerhalb einer Standardabweichung.",
+        "Gleiches Prinzip wie bei HOAPS (1D-Var), stark vereinfacht; nicht das HOAPS-Verfahren."]
+
+
+def drift_rows() -> list[list[str]] | None:
+    networks = table("drift/networks.csv")
+    if networks is None:
+        return None
+    labels = {"US Pacific islands": "US-Stationen im Pazifik",
+              "French stations in the Pacific": "französische Stationen im Pazifik",
+              "Japan": "Japan", "Australia and New Zealand": "Australien und Neuseeland"}
+    rows = [["Stationsnetz (Median, kg/m² je Jahrzehnt)", "Stationen", "HOAPS", "ERA5", "RSS"]]
+    for row in networks.itertuples():
+        rows.append([labels[row.network], str(row.stations),
+                     number(row.median_drift_hoaps, sign=True),
+                     number(row.median_drift_era5, sign=True),
+                     number(row.median_drift_remss, sign=True)])
+    return rows
+
+
+def drift_sentences() -> list[str]:
+    summary = load_json("drift/summary.json")
+    if summary is None:
+        return []
+    shared = min(summary["correlation_of_station_drifts"].values())
+    return [
+        f"Die Drift je Station ist in allen drei Datensätzen fast gleich (Korrelation über "
+        f"{summary['stations']} Stationen mindestens {number(shared)}).",
+        f"Dokumentierte Änderungen erklären sie nicht: Nur bei "
+        f"{summary['stations_documented_better_than_95_percent_of_random']} von "
+        f"{summary['stations_with_documented_changes']} Stationen passen die dokumentierten "
+        "Zeitpunkte besser als 95 % zufälliger Zeitpunkte.",
+        "Offen bleibt, ob die Stationsreihe oder der Vergleich Punkt gegen Fläche die Ursache "
+        "ist."]
+
+
+def cloud_limit() -> str:
+    trends = table("clouds/reference_trends.csv")
+    if trends is None:
+        return CLOUD_LIMIT
+    values = trends.set_index(["region", "record"])["per_decade"]
+    parts = ", ".join(
+        f"{NAMES[region].split(' (')[0]} {number(values[region, 'clara'])} gegen "
+        f"{number(values[region, 'isccp'])}" for region in trends["region"].unique())
+    return (f"Zweite Quelle ISCCP H, 1988-2016, Trend CLARA-A3 gegen ISCCP (Prozentpunkte je "
+            f"Jahrzehnt): {parts}. Auch ISCCP nutzt AVHRR und ist keine unabhängige Wahrheit.")
+
+
+def extreme_sentence() -> str | None:
+    largest = table("extremes/largest_precipitation.csv")
+    if largest is None:
+        return None
+    high = int((largest.label == "also high in a reference").sum())
+    return (f"Die {len(largest)} größten monatlichen Niederschlagswerte einzeln geprüft: Bei "
+            f"{high} zeigen auch ERA5 oder GPCP hohe Werte, bei {len(largest) - high} nur die "
+            "Umgebung in HOAPS.")
+
+
 def open_points() -> list[str]:
     points = [
         "ERA5 assimiliert Satelliten- und Sondendaten; RSS nutzt dieselben Instrumente "
         "wie HOAPS. Kein Vergleich ist völlig unabhängig.",
         "Das Retrieval wird gegen ERA5 trainiert und geprüft, nur mit einem Sensor (SSMIS F16).",
+        "Das 1D-Var ist stark vereinfacht: fünf Kanäle, ebene See mit angepasstem Windterm, "
+        "keine Streuung.",
         "Nutzerprofile sind Annahmen; es wurden noch keine Nutzenden befragt.",
     ]
     for path, text in (("radiosondes/summary.csv", "Radiosondenvergleich offen."),
@@ -202,6 +318,8 @@ def summary_text(decision: str) -> str:
              "## Wasserdampftrends 1988-2020 (kg/m² je Jahrzehnt, 95-%-Intervall)", ""]
     lines += markdown_table(trend_rows())
     lines += [break_sentence(), ""]
+    if step_sentence():
+        lines += [step_sentence(), ""]
     sondes = sonde_sentence()
     if sondes:
         lines += [sondes, ""]
@@ -209,12 +327,21 @@ def summary_text(decision: str) -> str:
     if rows:
         lines += ["## Retrieval aus Mikrowellenmessungen (Testjahr 2015, gleiche Tage)", ""]
         lines += markdown_table(rows) + [rain_sentence(), ""]
+    methods = method_rows()
+    if methods:
+        lines += ["## Strahlungstransport und 1D-Var an Inselstationen", ""]
+        lines += markdown_table(methods) + [f"- {t}" for t in onedvar_sentences()] + [""]
+    if drift_rows():
+        lines += ["## Woher kommt die Drift gegen Radiosonden?", ""]
+        lines += markdown_table(drift_rows()) + [f"- {t}" for t in drift_sentences()] + [""]
     clouds = cloud_rows()
     if clouds:
         lines += ["## Wolkenbedeckung aus CLARA-A3, 1988-2020", ""]
-        lines += markdown_table(clouds) + [CLOUD_LIMIT, ""]
+        lines += markdown_table(clouds) + [cloud_limit(), ""]
     lines += ["## Qualitätskontrolle: Anteil gefundener eingebauter Fehler", ""]
     lines += markdown_table(quality_rows())
+    if extreme_sentence():
+        lines += [extreme_sentence(), ""]
     lines += ["## Anforderungen", ""] + markdown_table(gcos_rows())
     lines += ["## Grenzen", ""] + [f"- {p}" for p in open_points()] + [""]
     return "\n".join(lines)
@@ -268,17 +395,19 @@ def slides(decision: str) -> None:
     slide("Wasserdampf und Niederschlag über dem Ozean", [
         "Frage: Sind die Trends in HOAPS 4.0 belastbar und wie lässt sich der Datensatz "
         "automatisch prüfen und freigeben?",
-        "Daten: HOAPS, ERA5, RSS, GPCP, SSMIS-Helligkeitstemperaturen, Radiosonden, CLARA-A3",
+        "Daten: HOAPS, ERA5, RSS, GPCP, SSMIS-Helligkeitstemperaturen, Radiosonden, CLARA-A3, "
+        "ISCCP",
         "Eigene Studie auf offenen Daten, kein Produkt von CM SAF oder DWD"])
     slide("Eine Kette von der Anforderung bis zur Freigabe", [
         "Anforderungen (GCOS-245, Nutzerprofile) mit prüfbaren Kriterien",
         "Laden mit Prüfsummen, Fortsetzen nach Abbrüchen, ein Befehl für alle Ergebnisse",
-        "Retrieval, Qualitätskontrolle, Vergleich, Sprünge, Radiosonden",
+        "Retrieval, 1D-Var, Qualitätskontrolle, Vergleich, Sprünge, Radiosonden",
         "Klimadienst: Normalwerte, Indikatoren, Bulletin, Webdienst",
         "Python, C++, Fortran, R; Tests und automatische Prüfungen mit git"])
     slide("Wasserdampftrends 1988-2020 (kg/m² je Jahrzehnt)", rows=trend_rows(),
           bullets=["Klammern: 95-%-Intervall unter Berücksichtigung der Autokorrelation"])
-    slide("HOAPS minus ERA5 und RSS: Sprünge", [break_sentence()],
+    slide("HOAPS minus ERA5 und RSS: Sprünge",
+          [break_sentence()] + ([step_sentence()] if step_sentence() else []),
           picture="vapour/differences.png")
     if retrieval_rows():
         slide("Retrieval aus SSMIS: Testjahr 2015", [
@@ -288,8 +417,13 @@ def slides(decision: str) -> None:
     if sensitivity_sentence():
         slide("Strahlungstransport: Empfindlichkeit der Kanäle", [sensitivity_sentence()],
               picture="forward/sensitivity.png")
+    if method_rows():
+        slide("Modell, Messung und 1D-Var an Inselstationen", onedvar_sentences(),
+              rows=method_rows())
+    if drift_rows():
+        slide("Woher kommt die Drift gegen Radiosonden?", drift_sentences(), rows=drift_rows())
     if cloud_rows():
-        slide("Wolkenbedeckung aus CLARA-A3, 1988-2020", [CLOUD_LIMIT], rows=cloud_rows())
+        slide("Wolkenbedeckung aus CLARA-A3, 1988-2020", [cloud_limit()], rows=cloud_rows())
     slide("Qualitätskontrolle: zwei Verfahren werden gebraucht", [
         "Der Nachbarschaftsvergleich findet Einzelfehler, übersieht aber große Blockfehler.",
         "Die Klimatologie ist bei großen Blockfehlern deutlich besser."], rows=quality_rows())
@@ -298,7 +432,7 @@ def slides(decision: str) -> None:
         f"Entscheidung: {DECISIONS[decision]}", *([sondes] if sondes else [])],
         rows=gcos_rows())
     slide("Klimadienst: Anomalie des letzten Monats", picture="service/anomaly_map.png")
-    slide("Grenzen und nächste Schritte", open_points())
+    slide("Grenzen", open_points())
     deck.save(OUT / "Wasserkreislauf_Kurzvortrag.pptx")
 
 

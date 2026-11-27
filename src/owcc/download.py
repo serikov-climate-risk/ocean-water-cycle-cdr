@@ -74,7 +74,9 @@ URL_FILES = {
     "gpcp": [("gpcp_precip_monthly.nc",
               "https://downloads.psl.noaa.gov/Datasets/gpcp/precip.mon.mean.nc")],
     "igra_list": [("igra2-station-list.txt",
-                   "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-station-list.txt")],
+                   "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-station-list.txt"),
+                  ("igra2-metadata.txt",  # station history: changes of sondes and equipment
+                   "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-metadata.txt")],
 }
 
 

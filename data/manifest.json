@@ -1037,6 +1037,80 @@
     "sha256": "cce34dc7dba4b80a2f301ae7a7d9cb2a1da5a0f69b430297cf8687b3a1977775",
     "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-readme.txt"
   },
+  "era5_precip_evap_lhf_1988_2020.nc": {
+    "bytes": 538076301,
+    "request": {
+      "data_format": "netcdf",
+      "download_format": "unarchived",
+      "grid": [
+        0.5,
+        0.5
+      ],
+      "month": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
+      "product_type": [
+        "monthly_averaged_reanalysis"
+      ],
+      "time": [
+        "00:00"
+      ],
+      "variable": [
+        "total_precipitation",
+        "evaporation",
+        "surface_latent_heat_flux"
+      ],
+      "year": [
+        "1988",
+        "1989",
+        "1990",
+        "1991",
+        "1992",
+        "1993",
+        "1994",
+        "1995",
+        "1996",
+        "1997",
+        "1998",
+        "1999",
+        "2000",
+        "2001",
+        "2002",
+        "2003",
+        "2004",
+        "2005",
+        "2006",
+        "2007",
+        "2008",
+        "2009",
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020"
+      ]
+    },
+    "retrieved_utc": "2026-11-26T14:22:40+00:00",
+    "sha256": "fbd861c2f8c1429a9909010afddf83e30d4ed2c082469e120c162466550401df",
+    "source": "reanalysis-era5-single-levels-monthly-means"
+  },
   "era5_tcwv_wind_sst_1988_2020.nc": {
     "bytes": 455640030,
     "request": {
@@ -1417,12 +1491,32 @@
     "sha256": "8a2f15d4faa1d711abf48adb4f7e3e1709e630562e38a3722f922edaa8f1f99f",
     "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/derived-por/USM00070414-drvd.txt.zip"
   },
+  "igra2-metadata.txt": {
+    "bytes": 6593743,
+    "request": null,
+    "retrieved_utc": "2026-11-26T20:59:46+00:00",
+    "sha256": "a190fde649a695ced732ce6be3a81cea346daaff1960b9761b45caa6b63ad8bc",
+    "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-metadata.txt"
+  },
   "igra2-station-list.txt": {
     "bytes": 260950,
     "request": null,
     "retrieved_utc": "2026-11-25T13:57:56+00:00",
     "sha256": "5f0e4fa89653cb59cfb4e9eab5e39d00880896907ea1f9c8544c91f74aad36de",
     "source": "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/doc/igra2-station-list.txt"
+  },
+  "isccp_hgm_cloud_amount_1988_2016.nc": {
+    "bytes": 30838403,
+    "request": {
+      "variable": "cldamt",
+      "years": [
+        1988,
+        2016
+      ]
+    },
+    "retrieved_utc": "2026-11-27T14:40:38+00:00",
+    "sha256": "e1fe082abb90c918d4a0cc497162ed29202b8487bb0e7922958186937b253ac9",
+    "source": "https://www.ncei.noaa.gov/data/international-satellite-cloud-climate-project-isccp-h-series-data/access/isccp-basic/hgm/"
   },
   "nao_monthly.txt": {
     "bytes": 19362,

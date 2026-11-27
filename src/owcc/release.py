@@ -151,10 +151,42 @@ def report(checks: list[dict]) -> str:
     section("Cloud fraction", "clouds/summary.csv",
             ["region", "mean_percent", "trend_per_decade", "low", "high",
              "correlation_with_water_vapour"])
+    section("Water vapour trends with the steps removed (sensitivity, not a correction)",
+            "homogeneity/trend_variants.csv",
+            ["region", "variant", "per_decade", "low", "high", "drift_against_era5",
+             "drift_against_remss"])
+    section("Drift against radiosondes by station network", "drift/networks.csv",
+            ["network", "stations", "median_drift_hoaps", "median_drift_era5",
+             "median_drift_remss"],
+            note="kg m-2 per decade. A drift shared by all three records points to the station "
+                 "series or to point against area, not to one record.")
+    section("Simulated against measured brightness temperatures at island stations",
+            "onedvar/departures.csv",
+            ["sample", "channel", "n", "mean_before", "std_before", "mean_after", "std_after"],
+            note="K, measured minus simulated, before and after the correction fitted on 2008.")
+    section("Water vapour at island stations: simplified 1D-Var and other estimates",
+            "onedvar/metrics.csv",
+            ["subset", "year", "method", "n", "bias", "rmse", "correlation"],
+            lambda f: f["subset"] == "all", "kg m-2 against the full radiosonde column.")
+    section("1D-Var against the other estimates: difference in root mean square error",
+            "onedvar/differences.csv", ["other", "rmse_difference", "low", "high", "stations"],
+            note="kg m-2, 1D-Var minus the other estimate; 95 % interval from drawing whole "
+                 "stations.")
+    section("Uncertainty stated by the 1D-Var", "onedvar/coverage.csv",
+            ["standard_deviations", "expected", "found", "n"],
+            note="Share of the errors of accepted retrievals within the stated uncertainty.")
+    section("Cloud fraction: CLARA-A3 minus ISCCP", "clouds/reference_differences.csv",
+            ["region", "bias", "rmsd", "correlation", "drift_per_decade", "drift_low",
+             "drift_high"])
+    section("Largest monthly precipitation values", "extremes/largest_precipitation.csv",
+            ["month", "lat", "lon", "value", "era5", "gpcp", "label"],
+            note="mm per day. The labels are screening rules, not proof.")
     lines += ["## Limits", "",
               "- ERA5 assimilates satellite and radiosonde data; the RSS record uses the same "
               "instruments as HOAPS. No comparison here is fully independent.",
               "- Satellite records cover the ice-free ocean; results do not hold over land.",
+              "- The 1D-Var is a simplified one: five channels, one sensor, a flat sea with a "
+              "fitted wind term, no scattering. It is not the HOAPS retrieval.",
               "- Sector limits in longitude are choices of this study.",
               "- Precipitation limits of GCOS are read as mm per month.", ""]
     return "\n".join(lines)

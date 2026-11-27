@@ -1,6 +1,6 @@
 # Algorithm theoretical basis
 
-Version 0.1.0. Describes what the code does; results are in the validation report
+Version 0.2.0. Describes what the code does; results are in the validation report
 (`outputs/release/validation_report.md`, built by `python -m owcc.run`).
 
 ## 1. Common grid and area means (`grid`, `compare`)
@@ -78,10 +78,52 @@ for the incidence angle or for diurnal sampling beyond the angle as input.
 
 ## 6. Radiative transfer (`forward`)
 
-Clear-sky, non-scattering simulation with PyRTlib for standard atmospheres with
-scaled water vapour over a flat sea; sea water permittivity after Klein and
-Swift (1977), developed for low frequencies. Used for the sensitivity of the
-channels, not for absolute calibration. No wind roughness, no rain.
+Non-scattering simulation with PyRTlib (absorption model R19SD) over a flat sea;
+sea water permittivity after Klein and Swift (1977), developed for low
+frequencies. From the satellite the library adds the surface emission to the
+atmosphere but not the sky radiation reflected by the surface, so the code
+computes the downward sky radiation in a second run and adds it, weighted by one
+minus the emissivity and by the transmission of the path. A test with an
+isothermal atmosphere checks both limits of the emissivity. Used here for the
+sensitivity of the channels to water vapour in standard atmospheres. No wind
+roughness, no rain.
+
+## 6a. Simulated against measured temperatures and 1D-Var (`onedvar`)
+
+**Matchups.** F16 channels 19V, 19H, 22V, 37V and 37H, mean of the ocean pixels
+0.5 to 2.5 degrees from an island station within three hours of the launch, at
+least 20 pixels with 37V minus 37H of 40 K or more (screens rain and thick
+cloud). Radiosonde profiles on fixed levels; humidity must reach 7 km and
+temperature 12 km, a standard atmosphere is used above.
+
+**Forward model.** Section 6 with one liquid cloud layer from 1 to 2 km and the
+monthly ERA5 sea surface temperature. Measured minus simulated is fitted on 2008
+as offset plus a slope times the ERA5 wind speed per channel (second fit without
+cases further than three robust standard deviations). The covariance of the
+remaining differences is the observation error, which therefore includes the
+mismatch in space and time.
+
+**State and background.** Two factors on the relative humidity (below and above
+2 km), wind speed and cloud liquid water. Background: mean profile of the
+station and calendar month in 2000-2007; temperature is taken from it and not
+retrieved. Background error variances from the 2008 soundings and ERA5.
+
+**Solution.** Gauss-Newton iteration with finite difference derivatives, at most
+six steps, state kept within physical bounds. A case is accepted when it
+converged and the squared normalised residual is at most twice the number of
+channels. The stated uncertainty of the vapour column follows from the posterior
+covariance.
+
+**Verification.** 2009 and 2015, against the vapour column of the same sounding;
+for comparison the background, the regression of section 5 without 91 GHz and
+ERA5. Nothing is tuned on these years. The interval of a difference in root mean
+square error comes from drawing whole stations with replacement, and the stated
+uncertainty is checked against the share of errors within one and two standard
+deviations (`verification`).
+
+**Limits.** Not the HOAPS retrieval: HOAPS uses RTTOV, more channels, a rough sea
+model and an NWP background. One sensor, island locations only, a point sounding
+against an area of pixels, ERA5 wind and cloud water in the fit.
 
 ## 7. Radiosonde comparison (`radiosondes`)
 
@@ -92,14 +134,38 @@ makes the absolute difference a lower-biased reference; anomalies and drifts are
 the main measures. Triple collocation assumes independent errors, which ERA5 and
 the radiosondes do not fulfil.
 
-## 8. Clouds (`clouds`)
+## 7a. Cause of the drift against radiosondes (`drift`)
+
+Per station: drift of HOAPS, ERA5 and RSS minus sonde on the same months; the
+difference RSS minus sonde (RSS uses no radiosondes) fitted with a step at every
+change documented in the IGRA station history (sonde type, humidity sensor or
+algorithm, radiation correction, data cut-off, computer, ground equipment,
+station move), compared with 500 fits with the same number of steps at random
+months; share of daytime launches and launches per month, early against late
+years. With several steps in a short record the drift and the steps cannot be
+separated well, so the fitted drifts of single stations are not corrections.
+
+## 7b. Sensitivity of the trends to steps (`homogeneity`)
+
+The vapour trends are recomputed with the steps of HOAPS minus ERA5, or minus
+RSS, removed (added to the earlier months), and from the first large step on. A
+step in a difference may belong to either record: this is a sensitivity test.
+
+## 8. Clouds (`clouds`, `isccp`)
 
 CLARA-A3 monthly cloud fraction (0.25 degree) averaged to 1 degree cells with at
 least half of the pixels, ocean cells of the vapour record. Trends and steps of
 the detrended area means as above; correlation of monthly anomalies with water
-vapour and precipitation; the uncertainty stated by the product is reported. No
-independent cloud reference is used, so instrument and orbit effects in the
-trend are not separated.
+vapour and precipitation; the uncertainty stated by the product is reported.
+Second record: ISCCP H monthly cloud amount (1 degree, 1988-2016), compared on
+the same cells and months. ISCCP uses AVHRR as well as geostationary imagers, so
+agreement does not exclude shared errors.
+
+## 8a. Largest precipitation values (`extremes`)
+
+The 20 largest monthly cell values with the number of observations, the
+surrounding cells, the usual value of the cell, ERA5 and GPCP, and a screening
+label.
 
 ## 9. Requirements and release (`requirements`, `release`)
 
